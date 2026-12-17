@@ -5,9 +5,9 @@ import { useTheme } from '../hooks/useTheme'
 
 const sections = [
   { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
   { id: 'research', label: 'Research' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -62,9 +62,9 @@ export function Header() {
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
 
   return (
-    <header className={`sticky top-0 z-40 border-b bg-page transition-colors ${scrolled || open ? 'border-line' : 'border-transparent'}`}>
+    <header className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-page' : 'border-transparent bg-dawn'}`}>
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="#top" className="font-display text-xl font-medium">
+        <a href="#top" className="title text-[1.35rem]">
           Yokisha Poudel
         </a>
         <div className="flex items-center gap-2 md:gap-8">
@@ -107,7 +107,7 @@ export function Header() {
           >
             <div className="shell pb-5">
               {sections.map(({ id, label }) => (
-                <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="block py-3 font-display text-2xl">
+                <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="block py-3 text-xl">
                   {label}
                 </a>
               ))}

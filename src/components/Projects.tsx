@@ -1,70 +1,142 @@
-import { ArrowUpRight } from 'lucide-react'
-import medscan from '../assets/medscan.webp'
-import { projectGroups, repositories, type Project } from '../data/content'
+import * as Dialog from '@radix-ui/react-dialog'
+import { Shuffle } from 'lucide-react'
+import { motion } from 'motion/react'
+import { useState } from 'react'
+import { groups, projects, type ProjectId } from '../data/content'
 import { ExternalLink } from './ExternalLink'
+import { Picture } from './Picture'
+import { Facts, ProjectDetails } from './ProjectDetails'
 import { Reveal } from './Reveal'
 
-function ProjectRow({ project }: { project: Project }) {
+function Actions({ id }: { id: ProjectId }) {
   return (
-    <a
-      href={project.url}
-      target="_blank"
-      rel="noreferrer"
-      className="group grid gap-x-8 gap-y-1 border-t border-line py-5 md:grid-cols-[13rem_minmax(0,1fr)_1.5rem]"
-    >
-      <h4 className="font-semibold transition-colors group-hover:text-fluid">{project.name}</h4>
-      <div>
-        <p className="max-w-[62ch]">{project.summary}</p>
-        <p className="mt-1 text-sm text-soft">
-          {project.tools}
-          {project.assisted && '. Built with an AI coding assistant.'}
-        </p>
-      </div>
-      <ArrowUpRight
-        aria-hidden
-        size={20}
-        className="hidden text-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluid md:block"
-      />
-    </a>
+    <div className="mt-2 flex flex-wrap gap-x-6">
+      <Dialog.Trigger className="link min-h-11 font-medium" aria-label={`Details of ${projects[id].name}`}>
+        Details
+      </Dialog.Trigger>
+      <ExternalLink href={projects[id].url}>GitHub</ExternalLink>
+    </div>
+  )
+}
+
+function Lead({ id, flip }: { id: ProjectId; flip: boolean }) {
+  const project = projects[id]
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12">
+      <Reveal className={`group lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
+        <Picture id={id} className={id === 'ovarhythm' ? 'aspect-[4/3]' : 'aspect-[16/10]'} />
+      </Reveal>
+      <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:pr-6' : 'lg:pl-6'}`}>
+        <h4 className="title">{project.name}</h4>
+        <p className="mt-3 mb-6 text-lg">{project.summary}</p>
+        <Facts project={project} />
+        <div className="mt-4">
+          <ExternalLink href={project.url}>GitHub</ExternalLink>
+        </div>
+      </Reveal>
+    </div>
+  )
+}
+
+function Card({ id, delay }: { id: ProjectId; delay: number }) {
+  const project = projects[id]
+  return (
+    <Reveal as="li" delay={delay} className="flex flex-col">
+      <Dialog.Root>
+        <Dialog.Trigger tabIndex={-1} aria-hidden className="group block w-full text-left">
+          <Picture id={id} className="aspect-[16/10]" />
+        </Dialog.Trigger>
+        <h4 className="title mt-5 text-[1.4rem]">{project.name}</h4>
+        <p className="mt-2">{project.summary}</p>
+        <p className="mt-2 text-[15px] text-soft">{project.tools}</p>
+        <Actions id={id} />
+        <ProjectDetails project={project} />
+      </Dialog.Root>
+    </Reveal>
+  )
+}
+
+function Row({ id }: { id: ProjectId }) {
+  const project = projects[id]
+  return (
+    <Reveal as="li" className="grid grid-cols-[minmax(0,1fr)] gap-x-8 border-t border-ink/20 py-7 md:grid-cols-12">
+      <Dialog.Root>
+        <h4 className="title text-[1.4rem] md:col-span-4">{project.name}</h4>
+        <div className="mt-2 md:col-span-8 md:mt-0">
+          <p className="max-w-[60ch]">{project.summary}</p>
+          <p className="mt-2 text-[15px] text-soft">{project.tools}</p>
+          <Actions id={id} />
+        </div>
+        <ProjectDetails project={project} />
+      </Dialog.Root>
+    </Reveal>
+  )
+}
+
+const all = Object.keys(projects) as ProjectId[]
+
+function Surprise() {
+  const [id, setId] = useState<ProjectId>('ovarhythm')
+
+  function pick() {
+    const others = all.filter((other) => other !== id)
+    setId(others[Math.floor(Math.random() * others.length)])
+  }
+
+  return (
+    <Dialog.Root onOpenChange={(open) => open && pick()}>
+      <Dialog.Trigger asChild>
+        <motion.button
+          type="button"
+          whileHover="hover"
+          whileTap={{ scale: 0.95 }}
+          className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-ink/35 px-5 font-medium transition-colors duration-200 hover:border-button hover:bg-button hover:text-on-button"
+        >
+          <motion.span variants={{ hover: { rotate: 180 } }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
+            <Shuffle aria-hidden size={18} />
+          </motion.span>
+          Surprise me
+        </motion.button>
+      </Dialog.Trigger>
+      <ProjectDetails key={id} project={projects[id]} onNext={pick} />
+    </Dialog.Root>
   )
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="shell py-20 lg:py-28">
-      <Reveal className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
-        <div>
-          <h2 className="text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.05] tracking-[-0.015em]">
-            From model to working software
-          </h2>
-          <p className="mt-6 max-w-[52ch]">
-            MedScan is the web interface for the retinal study. It runs all three networks on an uploaded scan and shows
-            their results side by side. It is a research prototype, not a clinical tool.
-          </p>
-          <p className="mt-3 text-sm text-soft">React, TypeScript, Python, FastAPI</p>
-          <div className="mt-2">
-            <ExternalLink href={repositories.medscan}>MedScan code</ExternalLink>
-          </div>
-        </div>
-        <img
-          src={medscan}
-          width={1600}
-          height={919}
-          loading="lazy"
-          alt="MedScan interface showing an uploaded retinal scan and the fluid region found by each network"
-          className="h-auto w-full border border-line"
-        />
-      </Reveal>
-      <div className="mt-16 space-y-12 lg:mt-24">
-        {projectGroups.map(({ title, projects }) => (
-          <Reveal key={title} className="grid gap-x-12 gap-y-4 lg:grid-cols-[12rem_minmax(0,1fr)]">
-            <h3 className="text-[1.6rem] leading-tight lg:pt-4">{title}</h3>
-            <div className="border-b border-line">
-              {projects.map((project) => (
-                <ProjectRow key={project.name} project={project} />
+    <section id="projects" className="flow section [--from:var(--lavender)] [--to:var(--page)]">
+      <div className="shell">
+        <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+          <h2>Projects</h2>
+          <Surprise />
+        </Reveal>
+        {groups.map(({ title, intro, leads, cards, rows }) => (
+          <div key={title} className="mt-14 first-of-type:mt-10 md:mt-28">
+            <Reveal className="mb-8 md:mb-10">
+              <h3 className="title text-[clamp(1.7rem,3vw,2.25rem)]">{title}</h3>
+              <p className="mt-2 text-soft">{intro}</p>
+            </Reveal>
+            <div className="space-y-16 md:space-y-24">
+              {leads.map((id) => (
+                <Lead key={id} id={id} flip={id === 'pagefinder'} />
               ))}
             </div>
-          </Reveal>
+            {cards.length > 0 && (
+              <ul className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-2">
+                {cards.map((id, position) => (
+                  <Card key={id} id={id} delay={(position % 2) * 0.1} />
+                ))}
+              </ul>
+            )}
+            {rows.length > 0 && (
+              <ul>
+                {rows.map((id) => (
+                  <Row key={id} id={id} />
+                ))}
+              </ul>
+            )}
+          </div>
         ))}
       </div>
     </section>

@@ -8,7 +8,7 @@ export function ExternalLink({ href, children }: { href: string; children: React
       <ArrowUpRight
         aria-hidden
         size={17}
-        className="text-soft transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fluid"
+        className="opacity-70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       />
     </a>
   )

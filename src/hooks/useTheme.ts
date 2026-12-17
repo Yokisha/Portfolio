@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
@@ -8,23 +8,11 @@ const current = () => document.documentElement.dataset.theme as Theme
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(current)
 
-  useEffect(() => {
-    const system = matchMedia('(prefers-color-scheme: dark)')
-    const follow = () => {
-      if (localStorage.getItem('theme')) return
-      const next = system.matches ? 'dark' : 'light'
-      document.documentElement.dataset.theme = next
-      setTheme(next)
-    }
-    system.addEventListener('change', follow)
-    return () => system.removeEventListener('change', follow)
-  }, [])
-
   function toggle(button: HTMLElement) {
     const next: Theme = theme === 'dark' ? 'light' : 'dark'
     const apply = () => {
       document.documentElement.dataset.theme = next
-      localStorage.setItem('theme', next)
+      localStorage.setItem('colour-theme', next)
       flushSync(() => setTheme(next))
     }
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {

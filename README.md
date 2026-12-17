@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal website of Yokisha Poudel: research on medical images, projects and experience.
+Personal website of Yokisha Poudel: about, experience, projects and published research.
 
 Live at https://yokisha-poudel.vercel.app
 
@@ -21,13 +21,17 @@ npm run dev
 
 | Path | Content |
 |---|---|
-| `src/data/content.ts` | links, projects, experience and skills |
+| `src/data/content.ts` | links, about text, projects, timeline and skills |
 | `src/data/results.ts` | numbers shown in the charts |
 | `src/data/scan.json` | outlines drawn over the retinal scan |
-| `src/components/` | page sections and figures |
+| `public/Yokisha-Poudel-Resume.pdf` | résumé for the website, without a phone number |
+| `src/components/` | page sections, project pictures and figures |
 
 ## Sources
 
-- Retinal scans, annotations and model outputs: [OCT segmentation report](https://github.com/Yokisha/oct-retinal-segmentation-report). Outline marks on the first scan were removed and redrawn as vector shapes, and mask colours were changed to match the site.
+- Retinal scans, annotations and model outputs: [OCT segmentation report](https://github.com/Yokisha/oct-retinal-segmentation-report). The fluid exercise scores the painted area against the hand annotation by overlap (IoU). Outline marks on its scan were removed and redrawn as vector shapes, and mask colours were changed to match the site.
 - Retinal scores: the [published paper](https://doi.org/10.3126/jhce.v1i1.100223) and the [code repository](https://github.com/Yokisha/oct-segmentation-ynet).
 - Tissue results: [tissue-shift-reliability](https://github.com/Yokisha/tissue-shift-reliability).
+- Student chart: cross-validation recall from [student-performance-fairness](https://github.com/Yokisha/student-performance-fairness).
+- Screenshots: taken from the projects themselves with sample data. OvaRhythm was run without its sign-in service.
+- Photos: my own.

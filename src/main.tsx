@@ -1,5 +1,5 @@
-import '@fontsource-variable/newsreader'
-import '@fontsource-variable/public-sans'
+import '@fontsource/gilda-display'
+import '@fontsource-variable/figtree'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'

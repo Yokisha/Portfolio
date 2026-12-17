@@ -1,0 +1,65 @@
+import { Images } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
+import { useRef, useState } from 'react'
+import coat from '../assets/coat.webp'
+import flowers from '../assets/flowers.webp'
+import lake from '../assets/lake.webp'
+import sun from '../assets/sun.webp'
+import view from '../assets/view.webp'
+
+const photos = [
+  { src: coat, alt: 'Yokisha Poudel in a long burgundy coat and cream turtleneck' },
+  { src: sun, alt: 'Yokisha with eyes closed in warm sunlight' },
+  { src: flowers, alt: 'Yokisha smiling with a bouquet of roses' },
+  { src: lake, alt: 'Yokisha sitting on a wooden dock beside a green lake' },
+  { src: view, alt: 'Yokisha looking out at snow mountains at golden hour' },
+]
+
+export function Portrait() {
+  const [turn, setTurn] = useState(0)
+  const loading = useRef(false)
+  const photo = photos[turn % photos.length]
+
+  async function next() {
+    if (loading.current) return
+    loading.current = true
+    const image = new Image()
+    image.src = photos[(turn + 1) % photos.length].src
+    await image.decode().catch(() => undefined)
+    loading.current = false
+    setTurn(turn + 1)
+  }
+
+  return (
+    <motion.button
+      type="button"
+      onClick={next}
+      aria-label="Show another photo of Yokisha"
+      whileHover="hover"
+      whileTap={{ scale: 0.98 }}
+      className="relative block aspect-[4/5] w-full overflow-hidden rounded-sm"
+    >
+      <AnimatePresence initial={false}>
+        <motion.img
+          key={turn}
+          src={photo.src}
+          alt={photo.alt}
+          width={960}
+          height={1200}
+          fetchPriority="high"
+          initial={{ clipPath: 'circle(0% at 90% 93%)' }}
+          animate={{ clipPath: 'circle(145% at 90% 93%)' }}
+          exit={{ opacity: 0.999 }}
+          transition={{ duration: 0.8, ease: [0.5, 0, 0.2, 1] }}
+          className="absolute inset-0 size-full object-cover object-[42%_50%]"
+        />
+      </AnimatePresence>
+      <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-page px-4 py-2.5 text-[15px] font-medium text-ink">
+        <motion.span variants={{ hover: { rotate: [0, -14, 12, 0] } }} transition={{ duration: 0.5 }}>
+          <Images aria-hidden size={18} />
+        </motion.span>
+        More of me
+      </span>
+    </motion.button>
+  )
+}

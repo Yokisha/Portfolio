@@ -5,42 +5,44 @@ import { Reveal } from './Reveal'
 
 export function Experience() {
   const list = useRef<HTMLOListElement>(null)
-  const { scrollYProgress } = useScroll({ target: list, offset: ['start 75%', 'end 55%'] })
+  const { scrollYProgress } = useScroll({ target: list, offset: ['start 75%', 'end 60%'] })
   return (
-    <section id="experience" className="border-t border-line py-20 lg:py-28">
+    <section id="experience" className="flow section [--from:var(--mint)] [--to:var(--page)]">
       <div className="shell">
-        <h2 className="text-[clamp(2.1rem,4.4vw,3.4rem)] leading-[1.05] tracking-[-0.015em]">Experience and education</h2>
-        <ol ref={list} className="relative mt-12 space-y-12 pl-8 md:pl-0">
-          <span aria-hidden className="absolute top-2 bottom-0 left-0 w-0.5 bg-line md:left-[17rem]" />
-          <motion.span
-            aria-hidden
-            style={{ scaleY: scrollYProgress }}
-            className="absolute top-2 bottom-0 left-0 w-0.5 origin-top bg-fluid md:left-[17rem]"
-          />
-          {timeline.map((entry) => (
-            <li key={entry.period}>
-              <Reveal className="grid gap-x-12 gap-y-1 md:grid-cols-[15.5rem_minmax(0,1fr)] md:gap-x-[4.5rem]">
-                <p className="text-soft md:pt-1">{entry.period}</p>
-                <div>
-                  <h3 className="text-[1.6rem] leading-tight">{entry.title}</h3>
-                  <p className="mt-1 font-medium">{entry.place}</p>
-                  <p className="mt-2 max-w-[60ch] text-soft">{entry.text}</p>
-                </div>
-              </Reveal>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-12">
+          <Reveal className="md:col-span-5">
+            <h2 className="md:sticky md:top-28">Experience and education</h2>
+          </Reveal>
+          <ol ref={list} className="relative space-y-12 pl-8 md:col-span-6 md:col-start-7 md:pl-10">
+            <li aria-hidden className="absolute inset-y-2 left-0 w-px bg-ink/15">
+              <motion.span style={{ scaleY: scrollYProgress }} className="block size-full origin-top bg-fluid" />
             </li>
-          ))}
-        </ol>
-        <Reveal className="mt-16 lg:mt-24">
-          <h3 className="text-[1.6rem] leading-tight">Skills</h3>
-          <dl className="mt-5 border-b border-line">
-            {skills.map(({ title, items }) => (
-              <div key={title} className="grid gap-x-[4.5rem] border-t border-line py-4 md:grid-cols-[15.5rem_minmax(0,1fr)]">
-                <dt className="font-semibold">{title}</dt>
-                <dd className="text-soft">{items}</dd>
-              </div>
+            {timeline.map(({ when, title, place, text }) => (
+              <Reveal as="li" key={title} className="relative">
+                <span aria-hidden className="absolute top-2 -left-8 size-2.5 -translate-x-1/2 rounded-full bg-fluid md:-left-10" />
+                <p className="text-[15px] text-soft">{when}</p>
+                <h3 className="title mt-1">{title}</h3>
+                <p className="mt-1.5 font-medium">{place}</p>
+                <p className="mt-2 max-w-[56ch] text-soft">{text}</p>
+              </Reveal>
             ))}
-          </dl>
+          </ol>
+        </div>
+        <Reveal className="mt-24 md:mt-32">
+          <h2 id="skills">Skills</h2>
         </Reveal>
+        <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4">
+          {skills.map(({ title, items }, index) => (
+            <Reveal key={title} delay={index * 0.08} className="border-t border-ink/20 pt-5">
+              <h3 className="text-lg">{title}</h3>
+              <ul className="mt-3 space-y-1.5 text-soft">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   )
