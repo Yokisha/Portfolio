@@ -1,11 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yokisha Poudel</title>
-    <meta name="description" content="Portfolio of Yokisha Poudel - Frontend Developer & ML Enthusiast" />
-    <link rel="icon" href="/favicon.ico" />
+    <title>Yokisha Poudel | Medical image analysis</title>
+    <meta name="description" content="Yokisha Poudel is a computer engineer in Kathmandu working on deep learning for medical images, with published work on retinal OCT segmentation." />
+    <link rel="canonical" href="https://yokisha-poudel.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Yokisha Poudel" />
+    <meta property="og:description" content="Deep learning for medical images. Published work on retinal OCT segmentation." />
+    <meta property="og:url" content="https://yokisha-poudel.vercel.app/" />
+    <meta property="og:image" content="https://yokisha-poudel.vercel.app/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      const saved = localStorage.getItem('theme')
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    </script>
   </head>
   <body>
     <div id="root"></div>
