@@ -4,18 +4,18 @@
 
 :root {
   color-scheme: light;
-  --page: #ffffff;
-  --panel: #f3f1f9;
-  --ink: #24303a;
-  --soft: #55626c;
-  --line: #dddde8;
-  --fluid: #1d6652;
-  --tissue: #7a68b0;
-  --dawn: #e7e4f3;
-  --lavender: #f1eff8;
-  --mint: #e9f5ef;
-  --button: #24303a;
-  --on-button: #ffffff;
+  --page: #faeef0;
+  --panel: #f4dfe3;
+  --ink: #34141d;
+  --soft: #6b4851;
+  --line: #e3c5cc;
+  --fluid: #8a2441;
+  --tissue: #39796a;
+  --dawn: #f0d5db;
+  --lavender: #f5e1e5;
+  --mint: #f7e5e4;
+  --button: #dcaab7;
+  --on-button: #3f1020;
 }
 
 :root[data-theme='dark'] {
@@ -109,14 +109,14 @@
   display: inline-flex;
   min-height: 3rem;
   align-items: center;
-  border-radius: 0.125rem;
+  border-radius: 999px;
   padding-inline: 1.75rem;
   background-color: var(--button);
   color: var(--on-button);
   font-weight: 600;
   transition: background-color 0.2s;
   &:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--button) 85%, black);
+    background-color: color-mix(in srgb, var(--button) 88%, var(--on-button));
   }
 }
 

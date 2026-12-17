@@ -54,7 +54,7 @@ export function Portrait() {
           className="absolute inset-0 size-full object-cover object-[42%_50%]"
         />
       </AnimatePresence>
-      <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-page px-4 py-2.5 text-[15px] font-medium text-ink">
+      <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-button px-4 py-2.5 text-[15px] font-medium text-on-button dark:bg-page dark:text-ink">
         <motion.span variants={{ hover: { rotate: [0, -14, 12, 0] } }} transition={{ duration: 0.5 }}>
           <Images aria-hidden size={18} />
         </motion.span>
