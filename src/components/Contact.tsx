@@ -92,7 +92,7 @@ export function Contact() {
 
   return (
     <footer id="contact" className="flow relative overflow-hidden pt-20 [--from:var(--page)] [--to:var(--dawn)] lg:pt-28">
-      <Mountains className="mountain-end" />
+      <Mountains className="mountain-end -z-1" />
       <div className="shell relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <h2 className="rule">Say hello</h2>

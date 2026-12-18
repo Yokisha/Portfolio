@@ -23,8 +23,9 @@ export function Word({ text }: { text: string }) {
   const still = useReducedMotion()
   return (
     <span
-      className="inline-block"
-      onPointerMove={(event) => !still && event.pointerType === 'mouse' && pointer.set(event.clientX)}
+      className="inline-block touch-pan-y"
+      onPointerDown={(event) => !still && pointer.set(event.clientX)}
+      onPointerMove={(event) => !still && pointer.set(event.clientX)}
       onPointerLeave={() => pointer.set(FAR)}
     >
       {[...text].map((letter, index) => (

@@ -1,5 +1,4 @@
 import { motion, useScroll, useTransform } from 'motion/react'
-import type { ReactNode } from 'react'
 import { hero, links } from '../data/content'
 import { Mountains } from './Mountains'
 import { Portrait } from './Portrait'
@@ -12,13 +11,13 @@ const rise = (delay: number) => ({
   transition: { duration: 0.9, ease, delay },
 })
 
-export function Hero({ children }: { children?: ReactNode }) {
+export function Hero() {
   const { scrollY } = useScroll()
   const drift = useTransform(scrollY, [0, 900], [0, 110])
 
   return (
     <section id="top" className="flow relative overflow-hidden pb-40 [--from:var(--dawn)] [--to:var(--page)] md:pb-[19vw]">
-      <motion.div style={{ y: drift }} className="absolute inset-0">
+      <motion.div style={{ y: drift }} className="absolute inset-0 -z-1">
         <motion.div
           initial={{ opacity: 0, y: 90 }}
           animate={{ opacity: 1, y: 0 }}
@@ -28,8 +27,7 @@ export function Hero({ children }: { children?: ReactNode }) {
           <Mountains className="mountain" />
         </motion.div>
       </motion.div>
-      <div className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-b from-transparent to-page md:h-[26%]" />
-      {children}
+      <div className="absolute inset-x-0 bottom-0 -z-1 h-[38%] bg-linear-to-b from-transparent to-page md:h-[26%]" />
       <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
         <div className="md:col-span-7">
           <h1 aria-label="Yokisha Poudel" className="text-[clamp(3.6rem,9vw,7.75rem)] leading-[0.98]">

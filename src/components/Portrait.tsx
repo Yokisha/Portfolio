@@ -17,6 +17,8 @@ const photos = [
 export function Portrait() {
   const [turn, setTurn] = useState(0)
   const loading = useRef(false)
+  const start = useRef<{ x: number; y: number } | null>(null)
+  const swiped = useRef(false)
   const still = useReducedMotion()
   const across = useMotionValue(0)
   const down = useMotionValue(0)
@@ -24,7 +26,7 @@ export function Portrait() {
   const rotateX = useSpring(down, { stiffness: 160, damping: 18 })
 
   function tilt(event: PointerEvent<HTMLButtonElement>) {
-    if (still || event.pointerType !== 'mouse') return
+    if (still) return
     const box = event.currentTarget.getBoundingClientRect()
     across.set(((event.clientX - box.left) / box.width - 0.5) * 9)
     down.set((0.5 - (event.clientY - box.top) / box.height) * 9)
@@ -36,34 +38,51 @@ export function Portrait() {
   }
   const photo = photos[turn % photos.length]
 
-  async function next() {
+  function press(event: PointerEvent<HTMLButtonElement>) {
+    swiped.current = false
+    start.current = event.pointerType === 'mouse' ? null : { x: event.clientX, y: event.clientY }
+  }
+
+  function release(event: PointerEvent<HTMLButtonElement>) {
+    if (!start.current) return
+    const [right, down] = [event.clientX - start.current.x, event.clientY - start.current.y]
+    start.current = null
+    if (Math.abs(right) < 36 || Math.abs(right) < Math.abs(down)) return
+    swiped.current = true
+    show(right < 0 ? 1 : photos.length - 1)
+  }
+
+  async function show(by: number) {
     if (loading.current) return
     loading.current = true
     const image = new Image()
-    image.src = photos[(turn + 1) % photos.length].src
+    image.src = photos[(turn + by) % photos.length].src
     await image.decode().catch(() => undefined)
     loading.current = false
-    setTurn(turn + 1)
+    setTurn(turn + by)
   }
 
   return (
     <>
     <motion.button
       type="button"
-      onClick={next}
+      onClick={() => !swiped.current && show(1)}
+      onPointerDown={press}
+      onPointerUp={release}
       onPointerMove={tilt}
       onPointerLeave={level}
       style={{ rotateX, rotateY, transformPerspective: 900 }}
       aria-label={`Show another photo of Yokisha. Photo ${(turn % photos.length) + 1} of ${photos.length}`}
       whileHover="hover"
       whileTap={{ scale: 0.98 }}
-      className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl"
+      className="relative block touch-pan-y select-none aspect-[4/5] w-full overflow-hidden rounded-xl"
     >
       <AnimatePresence initial={false}>
         <motion.img
           key={turn}
           src={photo.src}
           alt={photo.alt}
+          draggable={false}
           width={960}
           height={1200}
           fetchPriority="high"

@@ -9,7 +9,7 @@ export function Experience() {
   const list = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: list, offset: ['start 75%', 'end 60%'] })
   return (
-    <section id="experience" className="flow section [--from:var(--mint)] [--to:var(--page)]">
+    <section id="experience" className="flow section overflow-x-clip [--from:var(--mint)] [--to:var(--page)]">
       <div className="shell">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-12">
           <Reveal className="md:col-span-5">
@@ -41,7 +41,7 @@ export function Experience() {
                 {items.map((item) => (
                   <motion.li
                     key={item}
-                    drag={loose && !still}
+                    drag={still ? false : loose || 'x'}
                     dragSnapToOrigin
                     dragElastic={0.6}
                     dragMomentum={false}
@@ -51,7 +51,7 @@ export function Experience() {
                     transition={{ type: 'spring', stiffness: 380, damping: 20 }}
                     style={{ backgroundColor: `var(--pill-${index + 1})` }}
                     dragTransition={{ bounceStiffness: 260, bounceDamping: 11 }}
-                    className={`relative rounded-lg px-3.5 py-1.5 text-[15px] font-medium ${loose && !still ? 'cursor-grab select-none active:cursor-grabbing' : ''}`}
+                    className={`relative rounded-lg px-3.5 py-1.5 text-[15px] font-medium ${still ? '' : 'cursor-grab select-none active:cursor-grabbing'}`}
                   >
                     {item}
                   </motion.li>
