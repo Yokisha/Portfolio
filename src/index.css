@@ -4,51 +4,53 @@
 
 :root {
   color-scheme: light;
-  --page: #fff7f5;
-  --panel: #feeaec;
-  --ink: #43202e;
-  --soft: #7b4d5e;
-  --line: #f5d0d9;
-  --fluid: #a52a55;
-  --tissue: #25665a;
-  --dawn: #fcd0dc;
-  --lavender: #ebe0f9;
-  --mint: #ffe6da;
-  --button: #f7a3bb;
-  --on-button: #43202e;
-  --pill-1: #fbc9d6;
-  --pill-2: #dfd0f5;
-  --pill-3: #ffd9c2;
-  --pill-4: #fbeab4;
-  --petal-1: #f48fae;
-  --petal-2: #f9b4c6;
-  --petal-3: #cdb4ee;
-  --petal-4: #ffc3a0;
-  --peak: #c05580;
+  --page: #f7fbfc;
+  --panel: #e8f2f5;
+  --ink: #12303a;
+  --soft: #456069;
+  --line: #cadde3;
+  --fluid: #0f6270;
+  --tissue: #94492f;
+  --dawn: #cde4ed;
+  --lavender: #dceaf3;
+  --mint: #e2f0f0;
+  --button: #0f6270;
+  --on-button: #f7fbfc;
+  --pill-1: #cfe6ea;
+  --pill-2: #d3e4f1;
+  --pill-3: #d5e9e4;
+  --pill-4: #dde7ee;
+  --flower-1: #ffffff;
+  --flower-2: #7db6c6;
+  --flower-3: #4e97a6;
+  --flower-4: #a9cfe2;
+  --flower-heart: #e3b85a;
+  --peak: #1f7384;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --page: #2c0814;
-  --panel: #420f20;
-  --ink: #fff1ee;
-  --soft: #e3bfc4;
-  --line: #6b2438;
-  --fluid: #f7b3c2;
-  --tissue: #a9d8c6;
-  --dawn: #701733;
-  --lavender: #3d0c1d;
-  --mint: #4a0f22;
-  --button: #f7bfca;
-  --on-button: #3a0a19;
-  --pill-1: #7a2540;
-  --pill-2: #5a2350;
-  --pill-3: #7d3336;
-  --pill-4: #6a3a2c;
-  --petal-1: #f7b3c2;
-  --petal-2: #c74668;
-  --petal-3: #e8889d;
-  --petal-4: #f3cdb9;
+  --page: #24070f;
+  --panel: #380d1a;
+  --ink: #fbf3ea;
+  --soft: #dcc5bd;
+  --line: #5c2232;
+  --fluid: #e8c99d;
+  --tissue: #a5d3c1;
+  --dawn: #5a1226;
+  --lavender: #330b18;
+  --mint: #3b0d1b;
+  --button: #eed8b9;
+  --on-button: #2a0b12;
+  --pill-1: #5a1a2b;
+  --pill-2: #521627;
+  --pill-3: #4c1724;
+  --pill-4: #571f28;
+  --flower-1: #f3e3cf;
+  --flower-2: #c98a7d;
+  --flower-3: #a8485d;
+  --flower-4: #e8c99d;
+  --flower-heart: #e3b85a;
 }
 
 @theme inline {
@@ -136,13 +138,13 @@
   font-weight: 600;
   transition:
     background-color 0.2s,
-    transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+    transform 0.25s;
   &:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--button) 86%, var(--fluid));
-    transform: translateY(-2px) scale(1.04);
+    background-color: color-mix(in srgb, var(--button) 86%, black);
+    transform: translateY(-2px);
   }
   &:active:not(:disabled) {
-    transform: scale(0.94);
+    transform: scale(0.97);
   }
 }
 
@@ -158,14 +160,14 @@
   transition:
     background-color 0.2s,
     color 0.2s,
-    transform 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+    transform 0.25s;
   &:hover:not(:disabled) {
     background-color: var(--button);
     color: var(--on-button);
-    transform: translateY(-2px) scale(1.04);
+    transform: translateY(-2px);
   }
   &:active:not(:disabled) {
-    transform: scale(0.94);
+    transform: scale(0.97);
   }
 }
 
@@ -186,19 +188,19 @@
   }
 }
 
-@utility squiggle {
+@utility rule {
   &::after {
     content: '';
     display: block;
-    width: 6rem;
-    height: 0.75rem;
-    margin-top: 0.5rem;
-    background-color: var(--button);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 6Q6 -2 12 6T24 6' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E") 0 50% / 1.5rem 100% repeat-x;
-    transition: mask-position 0.8s cubic-bezier(0.34, 1.4, 0.5, 1);
+    width: 3rem;
+    height: 2px;
+    margin-top: 1rem;
+    background-color: var(--fluid);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.22, 0.7, 0.2, 1);
   }
   &:hover::after {
-    mask-position: 3rem 50%;
+    transform: scaleX(1.8);
   }
 }
 

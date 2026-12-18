@@ -44,7 +44,7 @@ export function CaseViewer() {
       <Switch options={views} value={view} label="Segmentation shown on the scan" />
       <Tabs.Content value={view} className="mt-5">
         <div
-          className="relative aspect-[43/27] cursor-ew-resize touch-pan-y overflow-hidden rounded-3xl bg-black"
+          className="relative aspect-[43/27] cursor-ew-resize touch-pan-y overflow-hidden rounded-xl bg-black"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId)
             drag(event)
@@ -69,8 +69,8 @@ export function CaseViewer() {
             className="group/handle absolute inset-y-0 w-11 -translate-x-1/2 focus-visible:outline-none"
             style={{ left: `${split}%` }}
           >
-            <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#faf6f3]" />
-            <span className="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-[#faf6f3] text-[#6e1e2e] shadow-md group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-[#6e1e2e] group-focus-visible/handle:ring-offset-2">
+            <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#f7fbfc]" />
+            <span className="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-[#f7fbfc] text-[#0f6270] shadow-md group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-[#0f6270] group-focus-visible/handle:ring-offset-2">
               <MoveHorizontal aria-hidden size={19} />
             </span>
           </div>

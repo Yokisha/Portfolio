@@ -57,7 +57,7 @@ export function Portrait() {
       aria-label={`Show another photo of Yokisha. Photo ${(turn % photos.length) + 1} of ${photos.length}`}
       whileHover="hover"
       whileTap={{ scale: 0.98 }}
-      className="relative block aspect-[4/5] w-full overflow-hidden rounded-[2rem]"
+      className="relative block aspect-[4/5] w-full overflow-hidden rounded-xl"
     >
       <AnimatePresence initial={false}>
         <motion.img

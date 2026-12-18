@@ -13,7 +13,7 @@ export function Experience() {
       <div className="shell">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-12">
           <Reveal className="md:col-span-5">
-            <h2 className="squiggle md:sticky md:top-28">Experience and education</h2>
+            <h2 className="rule md:sticky md:top-28">Experience and education</h2>
           </Reveal>
           <ol ref={list} className="relative space-y-12 pl-8 md:col-span-6 md:col-start-7 md:pl-10">
             <li aria-hidden className="absolute inset-y-2 left-0 w-px bg-ink/15">
@@ -31,7 +31,7 @@ export function Experience() {
           </ol>
         </div>
         <Reveal className="mt-24 md:mt-32">
-          <h2 id="skills" className="squiggle">Skills</h2>
+          <h2 id="skills" className="rule">Skills</h2>
         </Reveal>
         <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
           {skills.map(({ title, items }, index) => (
@@ -45,13 +45,13 @@ export function Experience() {
                     dragSnapToOrigin
                     dragElastic={0.6}
                     dragMomentum={false}
-                    whileHover={{ y: -3, rotate: -2 }}
-                    whileTap={{ scale: 0.9, rotate: 5 }}
-                    whileDrag={{ scale: 1.15, rotate: -6, zIndex: 10 }}
-                    transition={{ type: 'spring', stiffness: 420, damping: 11 }}
+                    whileHover={{ y: -3 }}
+                    whileTap={{ scale: 0.96 }}
+                    whileDrag={{ scale: 1.08, rotate: -3, zIndex: 10 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 20 }}
                     style={{ backgroundColor: `var(--pill-${index + 1})` }}
                     dragTransition={{ bounceStiffness: 260, bounceDamping: 11 }}
-                    className={`relative rounded-full px-4 py-1.5 text-[15px] font-medium ${loose && !still ? 'cursor-grab select-none active:cursor-grabbing' : ''}`}
+                    className={`relative rounded-lg px-3.5 py-1.5 text-[15px] font-medium ${loose && !still ? 'cursor-grab select-none active:cursor-grabbing' : ''}`}
                   >
                     {item}
                   </motion.li>

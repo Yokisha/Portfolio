@@ -23,14 +23,14 @@ export function About() {
     <section id="about" className="flow section [--from:var(--page)] [--to:var(--mint)]">
       <div className="shell">
         <Reveal>
-          <h2 className="squiggle">About me</h2>
+          <h2 className="rule">About me</h2>
           <p className="mt-6 max-w-[34ch] text-[clamp(1.35rem,2.4vw,1.9rem)] leading-snug text-soft">
             {about}
           </p>
         </Reveal>
         <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-8 md:mt-20 md:grid-cols-12">
           <div className="hidden md:col-span-5 md:block">
-            <Unveil className="sticky top-28 rounded-[2rem]">
+            <Unveil className="sticky top-28 rounded-xl">
               <div className="relative aspect-[4/5] max-h-[calc(100svh-9rem)] w-full">
                 {chapters.map(({ photo }, index) => {
                   const { src, alt, position = '' } = photos[photo]
@@ -61,7 +61,7 @@ export function About() {
                   onViewportLeave={() => setCurrent((previous) => Math.max(0, Math.min(previous, index - 1)))}
                   viewport={{ margin: '99999px 0px -50% 0px' }}
                 >
-                  <Unveil className="mb-7 rounded-[2rem] md:hidden">
+                  <Unveil className="mb-7 rounded-xl md:hidden">
                     <img src={src} alt={alt} loading="lazy" className={`aspect-[5/4] w-full object-cover ${position}`} />
                   </Unveil>
                   <Reveal>

@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 const ROAD = 40
 const LINES = { A: 35, B: 60 }
 const GAP = (ROAD * (LINES.B - LINES.A)) / 100
-const PAINT = ['#e0a9b4', '#faf6f3', '#e8c496', '#a5d3c1']
+const PAINT = ['#8fc3cf', '#f7fbfc', '#e8c496', '#a9cfe2']
 
 type Car = { id: number; lane: number; speed: number }
 
@@ -53,7 +53,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
           <p className="mt-1">Send cars over the two lines. The time between A and B gives the speed. This is a simplified illustration, not the program itself.</p>
         </>
       )}
-      <div className={`relative overflow-hidden rounded-2xl bg-[#4f4347] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
+      <div className={`relative overflow-hidden rounded-xl bg-[#3c4d54] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
         {[1, 2].map((lane) => (
           <span key={lane} className="absolute inset-x-0 border-t-4 border-dashed border-white/30" style={{ top: `${lane * 33.3}%` }} />
         ))}

@@ -14,7 +14,7 @@ export function Research() {
     <section id="research" className="flow section [--from:var(--page)] [--to:var(--lavender)]">
       <div className="shell">
         <Reveal>
-          <h2 className="squiggle">Research</h2>
+          <h2 className="rule">Research</h2>
           <h3 className="title mt-6 max-w-[34ch] text-soft">{research.title}</h3>
         </Reveal>
         <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
