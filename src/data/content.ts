@@ -3,8 +3,6 @@ export const links = {
   github: 'https://github.com/Yokisha',
   linkedin: 'https://www.linkedin.com/in/yokisha-p-873a382a0',
   scholar: 'https://scholar.google.com/citations?user=tlk6EDcAAAAJ',
-  instagram: 'https://www.instagram.com/yokishaaa',
-  facebook: 'https://www.facebook.com/yokisha.poudel.2025',
   resume: '/Yokisha-Poudel-Resume.pdf',
   paper: 'https://doi.org/10.3126/jhce.v1i1.100223',
 }
