@@ -20,7 +20,11 @@ export const useLinkedProject = () => useSyncExternalStore(subscribe, linkedProj
 export function openProject(id: ProjectId, surprise = false) {
   const state = { project: true, surprise }
   if (linkedProject()) history.replaceState({ ...history.state, surprise }, '', PREFIX + id)
-  else history.pushState(state, '', PREFIX + id)
+  else {
+    history.scrollRestoration = 'manual'
+    history.pushState(state, '', PREFIX + id)
+    window.addEventListener('popstate', () => setTimeout(() => (history.scrollRestoration = 'auto')), { once: true })
+  }
   window.dispatchEvent(new Event(CHANGE))
 }
 
