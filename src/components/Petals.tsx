@@ -2,7 +2,7 @@ import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { useTheme } from '../hooks/useTheme'
 
-type Petal = { x: number; y: number; dx: number; dy: number; fall: number; angle: number; spin: number; roll: number; turn: number; size: number; kind: number }
+type Petal = { x: number; y: number; dx: number; dy: number; fall: number; angle: number; spin: number; roll: number; turn: number; size: number; kind: number; age: number; front: boolean }
 
 const SPRITE = 96
 const between = (low: number, high: number) => low + Math.random() * (high - low)
@@ -50,20 +50,24 @@ function makeSprite(tip: string, base: string, lean: number, under: boolean) {
 
 export default function Petals() {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const above = useRef<HTMLCanvasElement>(null)
   const petals = useRef<Petal[]>([])
   const still = useReducedMotion()
   const theme = useTheme()
 
   useEffect(() => {
     const surface = canvas.current
-    if (!surface || still) return
-    const context = surface.getContext('2d')!
+    const cover = above.current
+    if (!surface || !cover || still) return
+    const back = surface.getContext('2d')!
+    const front = cover.getContext('2d')!
     const styles = getComputedStyle(document.documentElement)
     const colour = (name: string) => styles.getPropertyValue(name).trim()
     const sprites = [1, 2, 3].map((n) =>
       [false, true].map((under) => makeSprite(colour(`--petal-${n}`), colour(`--petal-${n}-base`), (n - 2) * 4, under)),
     )
     let [width, height, frame, before, scrolled] = [0, 0, 0, 0, window.scrollY]
+    let covered = false
     let last: { x: number; y: number; time: number } | null = null
 
     function measure() {
@@ -71,14 +75,16 @@ export default function Petals() {
       const wide = width
       width = surface!.clientWidth
       height = surface!.clientHeight
-      surface!.width = width * ratio
-      surface!.height = height * ratio
-      context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      for (const context of [back, front]) {
+        context.canvas.width = width * ratio
+        context.canvas.height = height * ratio
+        context.setTransform(ratio, 0, 0, ratio, 0, 0)
+      }
       if (wide) petals.current.forEach((petal) => (petal.x *= width / wide))
       wake()
     }
 
-    function add(x: number, y: number, dx: number, dy: number) {
+    function add(x: number, y: number, dx: number, dy: number, front = false) {
       petals.current.push({
         x,
         y,
@@ -91,22 +97,27 @@ export default function Petals() {
         turn: between(0.7, 1.7),
         size: between(15, width < 700 ? 25 : 31),
         kind: Math.floor(Math.random() * 3),
+        age: 0,
+        front,
       })
     }
 
     function flurry() {
       const small = width < 700
       const count = Math.min(small ? 10 : 18, (small ? 18 : 32) - petals.current.length)
-      for (let i = 0; i < count; i++) add(Math.random() * width, -30 - Math.random() * height * 1.1, 0, 50)
+      for (let i = 0; i < count; i++) add(Math.random() * width, height * (0.5 - (1.5 * (i + Math.random())) / count), 0, 50)
       wake()
     }
 
     function draw(stamp: number) {
       const step = Math.min(0.04, (stamp - before) / 1000)
       before = stamp
-      context.clearRect(0, 0, width, height)
+      back.clearRect(0, 0, width, height)
+      if (covered) front.clearRect(0, 0, width, height)
+      covered = false
       petals.current = petals.current.filter((petal) => petal.y < height + 40)
       for (const petal of petals.current) {
+        petal.age += step
         petal.roll += petal.turn * step
         const drift = Math.sin(petal.roll * 0.9) * 34 + 9
         petal.dx += (drift - petal.dx) * step * 1.4
@@ -118,7 +129,10 @@ export default function Petals() {
         if (petal.x < -30) petal.x = width + 28
         if (petal.x > width + 30) petal.x = -28
         const face = Math.cos(petal.roll)
+        const context = petal.front ? front : back
+        covered ||= petal.front
         context.save()
+        context.globalAlpha = petal.front ? 1 : Math.min(1, petal.age)
         context.translate(petal.x, petal.y)
         context.rotate(petal.angle)
         context.scale(0.25 + 0.75 * Math.abs(face), 1)
@@ -158,7 +172,7 @@ export default function Petals() {
       push(event.clientX, event.clientY, 0, -180, 200)
       if (event.pointerType !== 'touch') return
       while (petals.current.length > 24) petals.current.shift()
-      for (let i = 0; i < 4; i++) add(event.clientX, event.clientY, between(-150, 150), between(-190, -70))
+      for (let i = 0; i < 4; i++) add(event.clientX, event.clientY, between(-150, 150), between(-190, -70), true)
       wake()
     }
 
@@ -190,5 +204,11 @@ export default function Petals() {
     }
   }, [still, theme])
 
-  return still ? null : <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 -z-1 size-full" />
+  if (still) return null
+  return (
+    <>
+      <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 -z-1 size-full" />
+      <canvas ref={above} aria-hidden className="pointer-events-none fixed inset-0 z-10 size-full" />
+    </>
+  )
 }
