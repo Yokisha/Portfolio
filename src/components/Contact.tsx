@@ -5,7 +5,7 @@ import { Reveal } from './Reveal'
 import { Socials } from './Socials'
 
 const FORM_KEY = 'bfde73a0-a5f7-42d7-93fb-9c9cd13e557e'
-const field = 'mt-1.5 block w-full rounded-sm border border-ink/45 bg-page px-4 py-3 text-base text-ink transition-colors hover:border-soft'
+const field = 'mt-1.5 block w-full rounded-sm border border-soft bg-page px-4 py-3 text-base text-ink transition-colors hover:border-fluid'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 

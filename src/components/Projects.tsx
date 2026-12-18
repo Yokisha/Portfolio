@@ -90,7 +90,7 @@ function Surprise() {
           type="button"
           whileHover="hover"
           whileTap={{ scale: 0.95 }}
-          className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-ink/35 px-5 font-medium transition-colors duration-200 hover:border-button hover:bg-button hover:text-on-button"
+          className="button-outline gap-2.5"
         >
           <motion.span variants={{ hover: { rotate: 180 } }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
             <Shuffle aria-hidden size={18} />

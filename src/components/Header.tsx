@@ -38,7 +38,7 @@ function ThemeButton() {
       aria-label={label}
       title={label}
       onClick={(event) => toggle(event.currentTarget)}
-      className="grid size-11 place-items-center rounded-full border border-line transition-colors hover:border-ink"
+      className="grid size-11 place-items-center rounded-full border border-soft transition-colors hover:border-fluid hover:text-fluid"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span

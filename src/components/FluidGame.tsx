@@ -106,7 +106,7 @@ export function FluidGame() {
         <button
           type="button"
           onClick={revealed || painted ? reset : () => setRevealed(true)}
-          className="min-h-12 rounded-full border border-ink/30 px-5 font-semibold"
+          className="button-outline"
         >
           {revealed ? 'Try again' : painted ? 'Clear' : 'Show the answer'}
         </button>

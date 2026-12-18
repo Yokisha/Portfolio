@@ -70,7 +70,7 @@ export function Socials() {
             whileTap={{ scale: 0.92 }}
             variants={{ hover: { y: -4 } }}
             transition={{ type: 'spring', stiffness: 420, damping: 14 }}
-            className="grid size-12 place-items-center rounded-full border border-ink/35 bg-page transition-colors duration-200 hover:border-button hover:bg-button hover:text-on-button"
+            className="grid size-12 place-items-center rounded-full border border-fluid bg-page text-fluid transition-colors duration-200 hover:border-button hover:bg-button hover:text-on-button"
           >
             <motion.span variants={{ hover: { rotate: [0, -16, 12, 0] } }} transition={{ duration: 0.45 }}>
               {icon}

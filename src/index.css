@@ -4,18 +4,18 @@
 
 :root {
   color-scheme: light;
-  --page: #faeef0;
-  --panel: #f4dfe3;
-  --ink: #34141d;
-  --soft: #6b4851;
-  --line: #e3c5cc;
-  --fluid: #8a2441;
-  --tissue: #39796a;
-  --dawn: #f0d5db;
-  --lavender: #f5e1e5;
-  --mint: #f7e5e4;
-  --button: #dcaab7;
-  --on-button: #3f1020;
+  --page: #faf6f3;
+  --panel: #f3eae6;
+  --ink: #2a1418;
+  --soft: #6a4a50;
+  --line: #e4d3d0;
+  --fluid: #7a1f33;
+  --tissue: #2f6f5e;
+  --dawn: #f2e6e3;
+  --lavender: #f6eeeb;
+  --mint: #f8f1ee;
+  --button: #6e1e2e;
+  --on-button: #faf6f3;
 }
 
 :root[data-theme='dark'] {
@@ -114,9 +114,32 @@
   background-color: var(--button);
   color: var(--on-button);
   font-weight: 600;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    transform 0.2s;
   &:hover:not(:disabled) {
-    background-color: color-mix(in srgb, var(--button) 88%, var(--on-button));
+    background-color: color-mix(in srgb, var(--button) 86%, black);
+    transform: translateY(-2px);
+  }
+}
+
+@utility button-outline {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  border: 1.5px solid var(--fluid);
+  border-radius: 999px;
+  padding-inline: 1.35rem;
+  color: var(--fluid);
+  font-weight: 600;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+  &:hover:not(:disabled) {
+    background-color: var(--button);
+    color: var(--on-button);
+    transform: translateY(-2px);
   }
 }
 
@@ -232,6 +255,29 @@
   background-image: linear-gradient(var(--from), var(--to));
 }
 
+.mountains {
+  isolation: isolate;
+  opacity: 0.6;
+}
+.mountains img {
+  filter: grayscale(1) brightness(0.68) contrast(4);
+}
+.mountains::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--fluid);
+  mix-blend-mode: screen;
+}
+:root[data-theme='dark'] .mountains {
+  opacity: 1;
+}
+:root[data-theme='dark'] .mountains img {
+  filter: none;
+}
+:root[data-theme='dark'] .mountains::after {
+  background-color: transparent;
+}
 .mountain {
   mask-image: linear-gradient(transparent, black 30%);
 }
