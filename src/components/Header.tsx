@@ -1,6 +1,6 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTheme } from '../hooks/useTheme'
 
 const sections = [
@@ -11,9 +11,10 @@ const sections = [
   { id: 'contact', label: 'Contact' },
 ]
 
-function useActiveSection() {
+function useActiveSection(ready: boolean) {
   const [active, setActive] = useState('')
   useEffect(() => {
+    if (!ready) return
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(({ target, isIntersecting }) =>
@@ -23,7 +24,7 @@ function useActiveSection() {
     )
     sections.forEach(({ id }) => observer.observe(document.getElementById(id)!))
     return () => observer.disconnect()
-  }, [])
+  }, [ready])
   return active
 }
 
@@ -54,15 +55,40 @@ function ThemeButton() {
   )
 }
 
-export function Header() {
-  const active = useActiveSection()
+export function Header({ ready }: { ready: boolean }) {
+  const active = useActiveSection(ready)
+  const header = useRef<HTMLElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
 
+  useEffect(() => {
+    if (!open) return
+    const start = window.scrollY
+    const close = () => setOpen(false)
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      close()
+      menuButton.current?.focus()
+    }
+    const onPointer = (event: PointerEvent) => !header.current?.contains(event.target as Node) && close()
+    const onScroll = () => Math.abs(window.scrollY - start) > 12 && close()
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', close)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', close)
+    }
+  }, [open])
+
   return (
-    <header className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-page' : 'border-transparent bg-dawn'}`}>
+    <header ref={header} className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-page' : 'border-transparent bg-dawn'}`}>
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
         <a href="#top" className="title text-[1.35rem]">
           Yokisha Poudel
@@ -83,6 +109,7 @@ export function Header() {
           </nav>
           <ThemeButton />
           <button
+            ref={menuButton}
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}

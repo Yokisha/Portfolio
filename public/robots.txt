@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yokisha-poudel.vercel.app/sitemap.xml

@@ -1,14 +1,13 @@
 import { Images } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, useState } from 'react'
-import coat from '../assets/coat.webp'
 import flowers from '../assets/flowers.webp'
 import lake from '../assets/lake.webp'
 import sun from '../assets/sun.webp'
 import view from '../assets/view.webp'
 
 const photos = [
-  { src: coat, alt: 'Yokisha Poudel in a long burgundy coat and cream turtleneck' },
+  { src: '/portrait.webp', alt: 'Yokisha Poudel in a long burgundy coat and cream turtleneck' },
   { src: sun, alt: 'Yokisha with eyes closed in warm sunlight' },
   { src: flowers, alt: 'Yokisha smiling with a bouquet of roses' },
   { src: lake, alt: 'Yokisha sitting on a wooden dock beside a green lake' },

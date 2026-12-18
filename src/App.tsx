@@ -1,25 +1,24 @@
 import { MotionConfig } from 'motion/react'
-import { About } from './components/About'
-import { Contact } from './components/Contact'
+import { lazy, Suspense, useCallback, useState } from 'react'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Experience } from './components/Experience'
-import { Projects } from './components/Projects'
-import { Research } from './components/Research'
 import { useSectionTransition } from './hooks/useSectionTransition'
 
+const Sections = lazy(() => import('./components/Sections'))
+
 export default function App() {
+  const [ready, setReady] = useState(false)
+  const onReady = useCallback(() => setReady(true), [])
   useSectionTransition()
+
   return (
     <MotionConfig reducedMotion="user">
-      <Header />
-      <main>
+      <Header ready={ready} />
+      <main id="main">
         <Hero />
-        <About />
-        <Experience />
-        <Research />
-        <Projects />
-        <Contact />
+        <Suspense>
+          <Sections onReady={onReady} />
+        </Suspense>
       </main>
     </MotionConfig>
   )
