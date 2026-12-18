@@ -17,6 +17,10 @@ npm run dev
 
 `npm run lint` checks the code and `npm run build` creates the production files in `dist/`.
 
+## Getting around
+
+Press Ctrl or Cmd + K for the command palette. Each project has its own link, such as `/#project-pagefinder`.
+
 ## Where things are
 
 | Path | Content |
@@ -25,7 +29,9 @@ npm run dev
 | `src/data/results.ts` | numbers shown in the charts |
 | `src/data/scan.json` | outlines drawn over the retinal scan |
 | `public/Yokisha-Poudel-Resume.pdf` | résumé for the website, without a phone number |
+| `src/lib/search.ts` | the BM25 search behind "Ask my portfolio" |
 | `src/components/` | page sections, project pictures and figures |
+| `404.html` | page shown for unknown addresses |
 
 ## Sources
 
