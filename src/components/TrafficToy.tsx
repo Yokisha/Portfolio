@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 const ROAD = 40
 const LINES = { A: 35, B: 60 }
 const GAP = (ROAD * (LINES.B - LINES.A)) / 100
-const PAINT = ['#8fc3cf', '#f7fbfc', '#e8c496', '#a9cfe2']
+const PAINT = ['#a3d3b3', '#f7fbf7', '#e8c496', '#b9dcd6']
 
 type Car = { id: number; lane: number; speed: number }
 
@@ -53,7 +53,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
           <p className="mt-1">Send cars over the two lines. The time between A and B gives the speed. This is a simplified illustration, not the program itself.</p>
         </>
       )}
-      <div className={`relative overflow-hidden rounded-xl bg-[#3c4d54] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
+      <div className={`relative overflow-hidden rounded-xl bg-[#3d5048] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
         {[1, 2].map((lane) => (
           <span key={lane} className="absolute inset-x-0 border-t-4 border-dashed border-white/30" style={{ top: `${lane * 33.3}%` }} />
         ))}
@@ -73,7 +73,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
             onUpdate={({ left }) => watch(id, parseFloat(String(left)))}
             onAnimationComplete={() => setCars((previous) => previous.filter((car) => car.id !== id))}
           >
-            <i className="absolute inset-y-1 right-3 w-4 rounded bg-[#25313d]/60" />
+            <i className="absolute inset-y-1 right-3 w-4 rounded bg-[#24342d]/60" />
           </motion.span>
         ))}
       </div>
