@@ -1,12 +1,15 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { Shuffle } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import { groups, projects, type ProjectId } from '../data/content'
 import { ExternalLink } from './ExternalLink'
 import { Picture } from './Picture'
 import { Facts, ProjectDetails } from './ProjectDetails'
 import { Reveal } from './Reveal'
+import { WhenNear } from './WhenNear'
+
+const TrafficToy = lazy(() => import('./TrafficToy').then((module) => ({ default: module.TrafficToy })))
 
 function Actions({ id }: { id: ProjectId }) {
   return (
@@ -25,6 +28,11 @@ function Lead({ id, flip }: { id: ProjectId; flip: boolean }) {
     <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12">
       <Reveal className={`group lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
         <Picture id={id} className={id === 'ovarhythm' ? 'aspect-[4/3]' : 'aspect-[16/10]'} />
+        {id === 'traffic' && (
+          <WhenNear className="mt-5 min-h-60">
+            <TrafficToy compact />
+          </WhenNear>
+        )}
       </Reveal>
       <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:pr-6' : 'lg:pl-6'}`}>
         <h4 className="title">{project.name}</h4>

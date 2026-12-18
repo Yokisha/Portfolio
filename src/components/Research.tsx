@@ -4,6 +4,7 @@ import { CaseViewer } from './CaseViewer'
 import { Sheet } from './ProjectDetails'
 import { Publication } from './Publication'
 import { Reveal } from './Reveal'
+import { WhenNear } from './WhenNear'
 
 const FluidGame = lazy(() => import('./FluidGame').then((module) => ({ default: module.FluidGame })))
 const ScoreChart = lazy(() => import('./ScoreChart').then((module) => ({ default: module.ScoreChart })))
@@ -53,6 +54,18 @@ export function Research() {
             <CaseViewer />
           </Reveal>
         </div>
+        <div className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-6 border-t border-ink/20 pt-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-4">
+            <h3 className="title">Try it yourself</h3>
+            <p className="mt-3">
+              Paint over every dark pocket of fluid inside the retina, then compare your marking with the hand annotation.
+            </p>
+            <p className="mt-3 text-[15px] text-soft">One example scan, for fun.</p>
+          </Reveal>
+          <WhenNear className="min-h-[28rem] lg:col-span-7 lg:col-start-6">
+            <FluidGame />
+          </WhenNear>
+        </div>
         <dl className="mt-14 grid gap-x-8 gap-y-6 md:grid-cols-3">
           {networks.map(({ name, text }, index) => (
             <Reveal key={name} delay={index * 0.08} className="border-t border-ink/20 pt-4">
@@ -74,7 +87,6 @@ export function Research() {
                   <h4 className="title mb-2">How they scored</h4>
                   <ScoreChart />
                 </div>
-                <FluidGame />
               </Suspense>
             </Sheet>
           </Dialog.Root>

@@ -17,17 +17,19 @@ const branches = [
   { y: 335, color: 'var(--tissue)', name: 'Edema decoder', output: 'Macular edema', label: 395 },
 ]
 
+const PACE = 0.44
+
 const draw = (delay: number, duration = 0.7) => ({
   initial: { pathLength: 0, opacity: 0 },
   whileInView: { pathLength: 1, opacity: 1 },
   viewport: { once: true, amount: 0.4 },
-  transition: { pathLength: { delay, duration, ease: 'easeInOut' as const }, opacity: { delay, duration: 0.01 } },
+  transition: { pathLength: { delay: delay * PACE, duration: duration * PACE, ease: 'easeInOut' as const }, opacity: { delay: delay * PACE, duration: 0.01 } },
 })
 const appear = (delay: number) => ({
   initial: { opacity: 0 },
   whileInView: { opacity: 1 },
   viewport: { once: true, amount: 0.4 },
-  transition: { delay, duration: 0.4 },
+  transition: { delay: delay * PACE, duration: 0.4 * PACE },
 })
 
 function Block({ x, y, height, channels, color, delay }: { x: number; y: number; height: number; channels: number; color: string; delay: number }) {
