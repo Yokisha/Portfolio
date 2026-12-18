@@ -53,7 +53,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
           <p className="mt-1">Send cars over the two lines. The time between A and B gives the speed. This is a simplified illustration, not the program itself.</p>
         </>
       )}
-      <div className={`relative overflow-hidden rounded-sm bg-[#4f4347] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
+      <div className={`relative overflow-hidden rounded-2xl bg-[#4f4347] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
         {[1, 2].map((lane) => (
           <span key={lane} className="absolute inset-x-0 border-t-4 border-dashed border-white/30" style={{ top: `${lane * 33.3}%` }} />
         ))}

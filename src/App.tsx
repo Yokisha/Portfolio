@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { useSectionTransition } from './hooks/useSectionTransition'
 
 const Extras = lazy(() => import('./components/Extras'))
+const Petals = lazy(() => import('./components/Petals'))
 const Sections = lazy(() => import('./components/Sections'))
 
 export default function App() {
@@ -22,7 +23,9 @@ export default function App() {
       </a>
       <Header ready={ready} />
       <main id="main">
-        <Hero />
+        <Hero>
+          <Suspense>{ready && <Petals />}</Suspense>
+        </Hero>
         <Suspense>
           <Sections onReady={onReady} />
         </Suspense>

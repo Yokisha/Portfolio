@@ -44,7 +44,7 @@ export function CaseViewer() {
       <Switch options={views} value={view} label="Segmentation shown on the scan" />
       <Tabs.Content value={view} className="mt-5">
         <div
-          className="relative aspect-[43/27] cursor-ew-resize touch-pan-y overflow-hidden bg-black"
+          className="relative aspect-[43/27] cursor-ew-resize touch-pan-y overflow-hidden rounded-3xl bg-black"
           onPointerDown={(event) => {
             event.currentTarget.setPointerCapture(event.pointerId)
             drag(event)
@@ -55,8 +55,8 @@ export function CaseViewer() {
           <div className="pointer-events-none absolute inset-0" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
             <img src={mask} alt={`${label}: fluid and edema regions on the scan`} draggable={false} className={image} />
           </div>
-          <span aria-hidden className="absolute bottom-3 left-3 rounded-full bg-black/65 px-3 py-1 text-[13px] text-white">{label}</span>
-          <span aria-hidden className="absolute right-3 bottom-3 rounded-full bg-black/65 px-3 py-1 text-[13px] text-white">Raw scan</span>
+          <span aria-hidden className="absolute bottom-3 left-4 rounded-full bg-black/65 px-3 py-1 text-[13px] text-white">{label}</span>
+          <span aria-hidden className="absolute right-4 bottom-3 rounded-full bg-black/65 px-3 py-1 text-[13px] text-white">Raw scan</span>
           <div
             role="slider"
             tabIndex={0}

@@ -7,7 +7,7 @@ import { Reveal } from './Reveal'
 import { Socials } from './Socials'
 
 const FORM_KEY = 'bfde73a0-a5f7-42d7-93fb-9c9cd13e557e'
-const field = 'mt-1.5 block w-full rounded-sm border border-soft bg-page px-4 py-3 text-base text-ink transition-colors hover:border-fluid aria-invalid:border-fluid aria-invalid:border-2'
+const field = 'mt-1.5 block w-full rounded-2xl border border-soft bg-page px-4 py-3 text-base text-ink transition-colors hover:border-fluid aria-invalid:border-fluid aria-invalid:border-2'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
 
@@ -95,7 +95,7 @@ export function Contact() {
       <Mountains className="mountain-end" />
       <div className="shell relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
-          <h2>Say hello</h2>
+          <h2 className="squiggle">Say hello</h2>
           <p className="mt-6 max-w-[46ch]">{contact}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
             <a href={`mailto:${links.email}`} className="link inline-flex min-h-11 items-center text-[clamp(1.2rem,2vw,1.5rem)]">

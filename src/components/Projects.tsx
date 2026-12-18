@@ -156,7 +156,7 @@ export function Projects() {
     <section id="projects" className="flow section [--from:var(--lavender)] [--to:var(--page)]">
       <div className="shell">
         <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          <h2>Projects</h2>
+          <h2 className="squiggle">Projects</h2>
           <Surprise />
         </Reveal>
         {groups.map(({ title, intro, leads, cards, rows }) => (

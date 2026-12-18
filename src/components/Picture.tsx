@@ -83,7 +83,7 @@ export function Picture({ id, className = '' }: { id: ProjectId; className?: str
   if (!screen && !devices && !drawing) return null
 
   return (
-    <div className={`lift overflow-hidden rounded-sm border border-line bg-panel ${className}`}>
+    <div className={`lift overflow-hidden rounded-3xl border border-line bg-panel ${className}`}>
       {drawing}
       {screen && <img src={screen.src} alt={screen.alt} loading="lazy" className={`shot size-full object-cover object-top ${zoom}`} />}
       {devices && (

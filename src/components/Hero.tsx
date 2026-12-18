@@ -1,4 +1,5 @@
 import { motion, useScroll, useTransform } from 'motion/react'
+import type { ReactNode } from 'react'
 import { hero, links } from '../data/content'
 import { Mountains } from './Mountains'
 import { Portrait } from './Portrait'
@@ -11,7 +12,7 @@ const rise = (delay: number) => ({
   transition: { duration: 0.9, ease, delay },
 })
 
-export function Hero() {
+export function Hero({ children }: { children?: ReactNode }) {
   const { scrollY } = useScroll()
   const drift = useTransform(scrollY, [0, 900], [0, 110])
 
@@ -28,6 +29,7 @@ export function Hero() {
         </motion.div>
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-b from-transparent to-page md:h-[26%]" />
+      {children}
       <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
         <div className="md:col-span-7">
           <h1 aria-label="Yokisha Poudel" className="text-[clamp(3.6rem,9vw,7.75rem)] leading-[0.98]">

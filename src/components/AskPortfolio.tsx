@@ -11,7 +11,7 @@ export function AskPortfolio() {
   const match = useMemo(() => (asked.length > 1 ? search(asked) : null), [asked])
 
   return (
-    <div className="rounded-sm border border-line bg-panel p-6 sm:p-8">
+    <div className="rounded-3xl border border-line bg-panel p-6 sm:p-8">
       <label htmlFor={id} className="title block">
         Ask my portfolio
       </label>
