@@ -69,8 +69,8 @@ export function CaseViewer() {
             className="group/handle absolute inset-y-0 w-11 -translate-x-1/2 focus-visible:outline-none"
             style={{ left: `${split}%` }}
           >
-            <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#f7fbf7]" />
-            <span className="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-[#f7fbf7] text-[#2b6a50] shadow-md group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-[#2b6a50] group-focus-visible/handle:ring-offset-2">
+            <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[#fcf8f7]" />
+            <span className="absolute top-1/2 left-1/2 grid size-10 -translate-1/2 place-items-center rounded-full bg-[#fcf8f7] text-[#7d2840] shadow-md group-focus-visible/handle:ring-3 group-focus-visible/handle:ring-[#7d2840] group-focus-visible/handle:ring-offset-2">
               <MoveHorizontal aria-hidden size={19} />
             </span>
           </div>
