@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { hero, links } from '../data/content'
 import { Mountains } from './Mountains'
 import { Portrait } from './Portrait'
+import { Word } from './Word'
 
 const ease = [0.22, 0.7, 0.2, 1] as const
 const rise = (delay: number) => ({
@@ -38,16 +39,7 @@ export function Hero() {
                   animate={{ y: 0 }}
                   transition={{ duration: 1.1, ease, delay: 0.1 + index * 0.12 }}
                 >
-                  {[...word].map((letter, position) => (
-                    <motion.span
-                      key={position}
-                      className="inline-block"
-                      whileHover={{ y: '-9%', rotate: position % 2 ? 5 : -5 }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 10 }}
-                    >
-                      {letter}
-                    </motion.span>
-                  ))}
+                  <Word text={word} />
                 </motion.span>
               </span>
             ))}

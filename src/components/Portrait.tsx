@@ -1,6 +1,6 @@
 import { Images } from 'lucide-react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useRef, useState } from 'react'
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
+import { useRef, useState, type PointerEvent } from 'react'
 import flowers from '../assets/flowers.webp'
 import lake from '../assets/lake.webp'
 import sun from '../assets/sun.webp'
@@ -18,6 +18,22 @@ export function Portrait() {
   const [turn, setTurn] = useState(0)
   const loading = useRef(false)
   const still = useReducedMotion()
+  const across = useMotionValue(0)
+  const down = useMotionValue(0)
+  const rotateY = useSpring(across, { stiffness: 160, damping: 18 })
+  const rotateX = useSpring(down, { stiffness: 160, damping: 18 })
+
+  function tilt(event: PointerEvent<HTMLButtonElement>) {
+    if (still || event.pointerType !== 'mouse') return
+    const box = event.currentTarget.getBoundingClientRect()
+    across.set(((event.clientX - box.left) / box.width - 0.5) * 9)
+    down.set((0.5 - (event.clientY - box.top) / box.height) * 9)
+  }
+
+  function level() {
+    across.set(0)
+    down.set(0)
+  }
   const photo = photos[turn % photos.length]
 
   async function next() {
@@ -35,6 +51,9 @@ export function Portrait() {
     <motion.button
       type="button"
       onClick={next}
+      onPointerMove={tilt}
+      onPointerLeave={level}
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
       aria-label={`Show another photo of Yokisha. Photo ${(turn % photos.length) + 1} of ${photos.length}`}
       whileHover="hover"
       whileTap={{ scale: 0.98 }}

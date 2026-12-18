@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { FileText, Folder, Hash, Mail, Sparkle, SunMoon, type LucideIcon } from 'lucide-react'
+import { FileText, Folder, Hash, Mail, SunMoon, type LucideIcon } from 'lucide-react'
 import { useId, useRef, useState, type KeyboardEvent } from 'react'
 import { links, projects, type ProjectId } from '../data/content'
 import { sections } from '../data/sections'
@@ -12,8 +12,6 @@ type Command = { name: string; kind: string; icon: LucideIcon; now?: () => void;
 
 const commands: Command[] = [
   ...sections.map(({ id, label }) => ({ name: label, kind: 'Section', icon: Hash, after: () => void goTo(`#${id}`) })),
-  { name: 'Pokhara, for a minute', kind: 'For fun', icon: Sparkle, after: () => void goTo('#pokhara') },
-  { name: 'A small break', kind: 'For fun', icon: Sparkle, after: () => void goTo('#break') },
   { name: 'Copy my email', kind: 'Action', icon: Mail, now: () => void copyEmail() },
   { name: 'Open the résumé', kind: 'Action', icon: FileText, now: () => void window.open(links.resume, '_blank', 'noreferrer') },
   { name: 'Switch light or dark theme', kind: 'Action', icon: SunMoon, after: () => toggleTheme() },

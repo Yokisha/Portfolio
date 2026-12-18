@@ -1,9 +1,11 @@
-import { motion, useScroll } from 'motion/react'
-import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll } from 'motion/react'
+import { useRef, useState } from 'react'
 import { skills, timeline } from '../data/content'
 import { Reveal } from './Reveal'
 
 export function Experience() {
+  const still = useReducedMotion()
+  const [loose] = useState(() => matchMedia('(hover: hover) and (pointer: fine)').matches)
   const list = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: list, offset: ['start 75%', 'end 60%'] })
   return (
@@ -37,7 +39,19 @@ export function Experience() {
               <h3 className="text-lg">{title}</h3>
               <ul className="mt-3 space-y-1.5 text-soft">
                 {items.map((item) => (
-                  <li key={item}>{item}</li>
+                  <motion.li
+                    key={item}
+                    drag={loose && !still}
+                    dragSnapToOrigin
+                    dragElastic={0.6}
+                    dragMomentum={false}
+                    whileHover={{ x: 3 }}
+                    whileDrag={{ scale: 1.15, rotate: -4, zIndex: 10 }}
+                    dragTransition={{ bounceStiffness: 260, bounceDamping: 11 }}
+                    className={`relative w-fit transition-colors hover:text-fluid ${loose && !still ? 'cursor-grab select-none active:cursor-grabbing' : ''}`}
+                  >
+                    {item}
+                  </motion.li>
                 ))}
               </ul>
             </Reveal>
