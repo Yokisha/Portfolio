@@ -31,6 +31,7 @@ Press Ctrl or Cmd + K for the command palette. Each project has its own link, su
 | `public/Yokisha-Poudel-Resume.pdf` | résumé for the website, without a phone number |
 | `src/lib/search.ts` | the BM25 search behind "Ask my portfolio" |
 | `src/components/` | page sections, project pictures and figures |
+| `src/lib/scene.ts` | the Pokhara scene, drawn from my own mountain photo |
 | `404.html` | page shown for unknown addresses |
 
 ## Sources
