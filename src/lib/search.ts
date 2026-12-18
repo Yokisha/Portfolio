@@ -1,4 +1,4 @@
-import { about, chapters, contact, groups, hero, projects, research, skills, timeline } from '../data/content'
+import { about, chapters, chat, contact, groups, hero, projects, research, skills, timeline } from '../data/content'
 
 type Entry = { sentence: string; place: string; href: string; words: string[]; list?: boolean }
 export type Match = { sentence: string; place: string; href: string; terms: Set<string> }
@@ -49,6 +49,7 @@ groups.forEach(({ leads, cards, rows }) =>
     entries.push({ sentence: `Built with ${tools}`, place: `Projects, ${name}`, href: `#card-${id}`, words: tokens(`built ${tools} ${name}`), list: true })
   }),
 )
+add(chat.intro, 'Chat', '#chat', 'chat talk mental health chatbot')
 add(contact, 'Contact', '#contact', 'contact email message reach')
 
 const average = entries.reduce((sum, { words }) => sum + words.length, 0) / entries.length

@@ -20,6 +20,11 @@ function Actions({ id }: { id: ProjectId }) {
         Details
       </button>
       <ExternalLink href={projects[id].url}>GitHub</ExternalLink>
+      {id === 'chatbot' && (
+        <a href="#chat" className="link inline-flex min-h-11 items-center font-medium">
+          Chat with it
+        </a>
+      )}
     </div>
   )
 }

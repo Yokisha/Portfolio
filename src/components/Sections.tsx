@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { About } from './About'
+import { Chat } from './Chat'
 import { Contact } from './Contact'
 import { Experience } from './Experience'
 import { Projects } from './Projects'
@@ -18,6 +19,7 @@ export default function Sections({ onReady }: { onReady: () => void }) {
       <Experience />
       <Research />
       <Projects />
+      <Chat />
       <Contact />
     </>
   )

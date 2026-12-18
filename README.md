@@ -28,6 +28,7 @@ Press Ctrl or Cmd + K for the command palette. Each project has its own link, su
 | `src/data/content.ts` | links, about text, projects, timeline and skills |
 | `src/data/results.ts` | numbers shown in the charts |
 | `public/Yokisha-Poudel-Resume.pdf` | résumé for the website, without a phone number |
+| `src/lib/companion.ts` | crisis check, source lookup and prepared replies behind the chat section |
 | `src/lib/search.ts` | the BM25 search behind "Ask my portfolio" |
 | `src/components/` | page sections, project pictures and figures |
 | `404.html` | page shown for unknown addresses |
