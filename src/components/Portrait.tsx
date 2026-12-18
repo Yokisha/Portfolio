@@ -31,10 +31,11 @@ export function Portrait() {
   }
 
   return (
+    <>
     <motion.button
       type="button"
       onClick={next}
-      aria-label="Show another photo of Yokisha"
+      aria-label={`Show another photo of Yokisha. Photo ${(turn % photos.length) + 1} of ${photos.length}`}
       whileHover="hover"
       whileTap={{ scale: 0.98 }}
       className="relative block aspect-[4/5] w-full overflow-hidden rounded-sm"
@@ -61,5 +62,14 @@ export function Portrait() {
         More of me
       </span>
     </motion.button>
+    <div aria-hidden className="mt-4 flex justify-end gap-2 pr-1">
+      {photos.map(({ src }, index) => (
+        <span
+          key={src}
+          className={`size-2 rounded-full border border-fluid transition-colors duration-300 ${index === turn % photos.length ? 'bg-fluid' : ''}`}
+        />
+      ))}
+    </div>
+    </>
   )
 }

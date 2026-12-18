@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { links } from '../data/content'
+import { contact, links } from '../data/content'
 import { Mountains } from './Mountains'
 import { Reveal } from './Reveal'
 import { Socials } from './Socials'
@@ -37,7 +37,7 @@ export function Contact() {
       <div className="shell relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <h2>Say hello</h2>
-          <p className="mt-6 max-w-[46ch]">Have a project, a question or just want to talk about research? Write to me, or find me here.</p>
+          <p className="mt-6 max-w-[46ch]">{contact}</p>
           <a href={`mailto:${links.email}`} className="link mt-6 inline-block text-[clamp(1.2rem,2vw,1.5rem)] break-all">
             {links.email}
           </a>

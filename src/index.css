@@ -76,8 +76,11 @@
   button {
     cursor: pointer;
   }
+  main:focus,
   section:focus,
-  footer:focus {
+  footer:focus,
+  h2:focus,
+  .project:focus {
     outline: none;
   }
   :focus-visible {
@@ -270,6 +273,18 @@
   }
 }
 
+.project.pulse {
+  border-radius: 0.25rem;
+  outline: 2px solid transparent;
+  outline-offset: 14px;
+  animation: pulse 1.1s ease-in-out 2;
+}
+@keyframes pulse {
+  50% {
+    outline-color: var(--fluid);
+  }
+}
+
 .flow {
   background-image: linear-gradient(var(--from), var(--to));
 }
@@ -287,6 +302,27 @@
   inset: 0;
   background-color: var(--fluid);
   mix-blend-mode: screen;
+  transition: background-color 0.8s;
+}
+.mountains::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: #f0a23c;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+:root[data-golden] .mountains::before {
+  opacity: 1;
+}
+
+:root[data-golden][data-theme='dark'] .mountains::before {
+  opacity: 0.45;
+}
+:root[data-golden]:not([data-theme='dark']) .mountains::after {
+  background-color: #b45f14;
 }
 :root[data-theme='dark'] .mountains {
   opacity: 1;

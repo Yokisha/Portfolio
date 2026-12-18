@@ -13,12 +13,15 @@ const extras: Partial<Record<ProjectId, ReactNode>> = {
   traffic: <TrafficToy />,
 }
 
-export function Sheet({ title, children }: { title: string; children: ReactNode }) {
+type SheetProps = { title: string; children: ReactNode; onCloseAutoFocus?: (event: Event) => void }
+
+export function Sheet({ title, children, onCloseAutoFocus }: SheetProps) {
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-black/60" />
       <Dialog.Content
         aria-describedby={undefined}
+        onCloseAutoFocus={onCloseAutoFocus}
         className="sheet fixed inset-x-0 top-[4svh] bottom-0 z-50 mx-auto w-full max-w-4xl overflow-y-auto overscroll-contain rounded-t-sm bg-page focus:outline-none md:top-[6svh]"
       >
         <div className="sticky top-0 z-10 flex h-0 justify-end">
@@ -59,9 +62,11 @@ export function Facts({ project }: { project: Project }) {
   )
 }
 
-export function ProjectDetails({ project, onNext }: { project: Project; onNext?: () => void }) {
+type DetailsProps = { project: Project; onNext?: () => void; onCloseAutoFocus: (event: Event) => void }
+
+export function ProjectDetails({ project, onNext, onCloseAutoFocus }: DetailsProps) {
   return (
-    <Sheet title={project.name}>
+    <Sheet title={project.name} onCloseAutoFocus={onCloseAutoFocus}>
       <p className="-mt-6 max-w-[60ch] text-lg">{project.summary}</p>
       <Picture id={project.id} className="aspect-[16/10]" />
       <Facts project={project} />

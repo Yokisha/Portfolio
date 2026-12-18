@@ -29,6 +29,35 @@ export const citation = `@article{pyakurel2026oct,
   doi     = {10.3126/jhce.v1i1.100223}
 }`
 
+export const hero = 'Computer engineer from Nepal. I build software for hospitals and research deep learning for medical images.'
+
+export const about = 'I care about software that people can depend on, most of all when their health is involved.'
+
+export const contact = 'Have a project, a question or just want to talk about research? Write to me, or find me here.'
+
+export const research = {
+  title: 'Comparative Study On Optical Coherence Tomography (OCT) Retinal Disease Segmentation',
+  points: [
+    {
+      heading: 'Why it matters',
+      text: 'Fluid in the retina is a sign of diabetic macular edema, which can damage sight. Outlining it by hand on every scan is slow, so we asked how well deep learning could do it.',
+    },
+    {
+      heading: 'What I contributed',
+      text: 'I am the second author. I proposed the project, designed the Y-Net variant, wrote most of the code, and annotated 400 scans together with teammates.',
+    },
+    {
+      heading: 'What we found',
+      text: 'In the paper, the Y-Net variant had the highest validation scores: F1 0.8651 and IoU 0.8142. Each network was trained once, and in our later code U-Net++ came out ahead, so the ranking is not settled.',
+    },
+  ],
+  networks: [
+    { name: 'U-Net', text: 'An encoder and a decoder, joined by direct links that keep fine detail.' },
+    { name: 'U-Net++', text: 'The same idea with denser, nested links between the two halves.' },
+    { name: 'Y-Net variant', text: 'One shared encoder with two decoders, one for fluid and one for swelling.' },
+  ],
+}
+
 export type Chapter = { title: string; text: string[]; photo: 'view' | 'flowers' | 'sun' | 'lake' }
 
 export const chapters: Chapter[] = [

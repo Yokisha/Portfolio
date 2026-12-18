@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'motion/react'
-import { links } from '../data/content'
+import { hero, links } from '../data/content'
 import { Mountains } from './Mountains'
 import { Portrait } from './Portrait'
 
@@ -53,7 +53,7 @@ export function Hero() {
             ))}
           </h1>
           <motion.p {...rise(0.45)} className="mt-8 max-w-[34ch] text-[clamp(1.25rem,1.9vw,1.55rem)] leading-normal">
-            Computer engineer from Nepal. I build software for hospitals and research deep learning for medical images.
+            {hero}
           </motion.p>
           <motion.div {...rise(0.6)} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a href="#projects" className="button">

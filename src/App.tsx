@@ -4,6 +4,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { useSectionTransition } from './hooks/useSectionTransition'
 
+const Extras = lazy(() => import('./components/Extras'))
 const Sections = lazy(() => import('./components/Sections'))
 
 export default function App() {
@@ -26,6 +27,7 @@ export default function App() {
           <Sections onReady={onReady} />
         </Suspense>
       </main>
+      <Suspense>{ready && <Extras />}</Suspense>
     </MotionConfig>
   )
 }

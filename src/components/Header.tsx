@@ -1,15 +1,11 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
-import { useTheme } from '../hooks/useTheme'
+import { sections } from '../data/sections'
+import { toggleTheme, useTheme } from '../hooks/useTheme'
+import { openPalette } from '../lib/signals'
 
-const sections = [
-  { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'research', label: 'Research' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
-]
+const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'
 
 function useActiveSection(ready: boolean) {
   const [active, setActive] = useState('')
@@ -29,7 +25,7 @@ function useActiveSection(ready: boolean) {
 }
 
 function ThemeButton() {
-  const { theme, toggle } = useTheme()
+  const theme = useTheme()
   const Icon = theme === 'dark' ? Sun : Moon
   const label = `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`
   return (
@@ -37,7 +33,7 @@ function ThemeButton() {
       type="button"
       aria-label={label}
       title={label}
-      onClick={(event) => toggle(event.currentTarget)}
+      onClick={(event) => toggleTheme(event.currentTarget)}
       className="grid size-11 place-items-center rounded-full border border-soft transition-colors hover:border-fluid hover:text-fluid"
     >
       <AnimatePresence mode="wait" initial={false}>
@@ -107,6 +103,17 @@ export function Header({ ready }: { ready: boolean }) {
               </a>
             ))}
           </nav>
+          {ready && (
+            <button
+              type="button"
+              aria-label="Open the command palette"
+              title="Open the command palette"
+              onClick={openPalette}
+              className="hidden min-h-8 items-center rounded-md border border-soft px-2 text-[13px] font-medium text-soft transition-colors hover:border-fluid hover:text-fluid lg:inline-flex"
+            >
+              {shortcut}
+            </button>
+          )}
           <ThemeButton />
           <button
             ref={menuButton}

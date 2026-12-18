@@ -1,11 +1,14 @@
 import { motion } from 'motion/react'
-import { useState } from 'react'
+import { lazy, useState } from 'react'
 import flowers from '../assets/flowers.webp'
 import lake from '../assets/lake.webp'
 import sun from '../assets/sun.webp'
 import view from '../assets/view.webp'
-import { chapters, type Chapter } from '../data/content'
+import { about, chapters, type Chapter } from '../data/content'
 import { Reveal, Unveil } from './Reveal'
+import { WhenNear } from './WhenNear'
+
+const AskPortfolio = lazy(() => import('./AskPortfolio').then((module) => ({ default: module.AskPortfolio })))
 
 const photos: Record<Chapter['photo'], { src: string; alt: string; position?: string }> = {
   view: { src: view, alt: 'Yokisha looking out at snow mountains at golden hour' },
@@ -22,7 +25,7 @@ export function About() {
         <Reveal>
           <h2>About me</h2>
           <p className="mt-6 max-w-[34ch] text-[clamp(1.35rem,2.4vw,1.9rem)] leading-snug text-soft">
-            I care about software that people can depend on, most of all when their health is involved.
+            {about}
           </p>
         </Reveal>
         <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-8 md:mt-20 md:grid-cols-12">
@@ -74,6 +77,9 @@ export function About() {
             })}
           </div>
         </div>
+        <WhenNear className="mt-16 min-h-[22rem] md:mt-20 md:min-h-72">
+          <AskPortfolio />
+        </WhenNear>
       </div>
     </section>
   )
