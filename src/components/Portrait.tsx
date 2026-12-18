@@ -1,5 +1,5 @@
 import { Images } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useRef, useState } from 'react'
 import flowers from '../assets/flowers.webp'
 import lake from '../assets/lake.webp'
@@ -17,6 +17,7 @@ const photos = [
 export function Portrait() {
   const [turn, setTurn] = useState(0)
   const loading = useRef(false)
+  const still = useReducedMotion()
   const photo = photos[turn % photos.length]
 
   async function next() {
@@ -49,7 +50,7 @@ export function Portrait() {
           initial={{ clipPath: 'circle(0% at 90% 93%)' }}
           animate={{ clipPath: 'circle(145% at 90% 93%)' }}
           exit={{ opacity: 0.999 }}
-          transition={{ duration: 0.8, ease: [0.5, 0, 0.2, 1] }}
+          transition={{ duration: still ? 0 : 0.8, ease: [0.5, 0, 0.2, 1] }}
           className="absolute inset-0 size-full object-cover object-[42%_50%]"
         />
       </AnimatePresence>

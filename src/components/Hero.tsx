@@ -65,10 +65,10 @@ export function Hero() {
           </motion.div>
         </div>
         <motion.div
-          initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-          animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-          transition={{ duration: 1.3, ease, delay: 0.25 }}
-          className="w-full max-w-[26rem] overflow-hidden rounded-sm md:col-span-5 md:justify-self-end"
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.9, ease }}
+          className="w-full max-w-[26rem] md:col-span-5 md:justify-self-end"
         >
           <Portrait />
         </motion.div>

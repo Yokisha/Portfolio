@@ -13,6 +13,12 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <a
+        href="#main"
+        className="button fixed top-3 left-3 z-50 -translate-y-24 focus-visible:translate-y-0"
+      >
+        Skip to content
+      </a>
       <Header ready={ready} />
       <main id="main">
         <Hero />

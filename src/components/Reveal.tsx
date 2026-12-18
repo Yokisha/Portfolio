@@ -6,34 +6,28 @@ const viewport = { once: true, margin: '0px 0px -12% 0px' }
 
 type Props = { children: ReactNode; delay?: number; className?: string; as?: 'div' | 'li' }
 
+const hidden = { opacity: 0, y: 16 }
+const shown = { opacity: 1, y: 0 }
+
 export function Reveal({ children, delay = 0, className, as = 'div' }: Props) {
   const Tag = motion[as]
   return (
-    <Tag
-      className={className}
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewport}
-      transition={{ duration: 0.8, ease, delay }}
-    >
+    <Tag className={className} initial={hidden} whileInView={shown} viewport={viewport} transition={{ duration: 0.6, ease, delay }}>
       {children}
     </Tag>
   )
 }
 
-export function Unveil({ children, delay = 0, className = '', as = 'div' }: Props) {
-  const Tag = motion[as]
+export function Unveil({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <Tag className={`overflow-hidden ${className}`} initial="covered" whileInView="shown" viewport={viewport}>
-      <motion.div
-        variants={{
-          covered: { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.12 },
-          shown: { clipPath: 'inset(0% 0% 0% 0%)', scale: 1 },
-        }}
-        transition={{ duration: 1.1, ease, delay }}
-      >
-        {children}
-      </motion.div>
-    </Tag>
+    <motion.div
+      className={`overflow-hidden ${className}`}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={viewport}
+      transition={{ duration: 0.6, ease }}
+    >
+      {children}
+    </motion.div>
   )
 }

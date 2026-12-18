@@ -61,7 +61,7 @@ export function Header({ ready }: { ready: boolean }) {
   const menuButton = useRef<HTMLButtonElement>(null)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const { scrollY } = useScroll()
+  const { scrollY, scrollYProgress } = useScroll()
   useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
 
   useEffect(() => {
@@ -121,6 +121,7 @@ export function Header({ ready }: { ready: boolean }) {
           </button>
         </div>
       </div>
+      <motion.span aria-hidden style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 top-full h-0.5 origin-left bg-fluid" />
       <AnimatePresence>
         {open && (
           <motion.nav
