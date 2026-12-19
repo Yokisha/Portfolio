@@ -1,17 +1,11 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
-import { lazy, Suspense, type ReactNode } from 'react'
-import type { Project, ProjectId } from '../data/content'
+import { ChevronDown, X } from 'lucide-react'
+import { lazy, Suspense, useState, type ReactNode } from 'react'
+import { groups, type Project } from '../data/content'
 import { ExternalLink } from './ExternalLink'
 import { Picture } from './Picture'
 
 const TissueChart = lazy(() => import('./TissueChart').then((module) => ({ default: module.TissueChart })))
-const TrafficToy = lazy(() => import('./TrafficToy').then((module) => ({ default: module.TrafficToy })))
-
-const extras: Partial<Record<ProjectId, ReactNode>> = {
-  tissue: <TissueChart />,
-  traffic: <TrafficToy />,
-}
 
 type SheetProps = { title: string; children: ReactNode; onCloseAutoFocus?: (event: Event) => void }
 
@@ -62,23 +56,66 @@ export function Facts({ project }: { project: Project }) {
   )
 }
 
+function Results() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div>
+      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="link inline-flex min-h-11 items-center gap-1.5 font-medium">
+        {open ? 'Hide the results' : 'Show the results'}
+        <ChevronDown aria-hidden size={17} className={`transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      {open && (
+        <Suspense>
+          <div className="mt-4">
+            <TissueChart />
+          </div>
+        </Suspense>
+      )}
+    </div>
+  )
+}
+
 type DetailsProps = { project: Project; onNext?: () => void; onCloseAutoFocus: (event: Event) => void }
 
 export function ProjectDetails({ project, onNext, onCloseAutoFocus }: DetailsProps) {
+  const { id, name, summary, features, tools, note, url } = project
+  const pictured = !groups.some(({ rows }) => rows.includes(id))
   return (
-    <Sheet title={project.name} onCloseAutoFocus={onCloseAutoFocus}>
-      <p className="-mt-6 max-w-[60ch] text-lg">{project.summary}</p>
-      <Picture id={project.id} className="aspect-[16/10]" />
-      <Facts project={project} />
-      <Suspense>{extras[project.id]}</Suspense>
-      <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
-        {onNext && (
-          <button type="button" onClick={onNext} className="button">
-            Show me another
-          </button>
-        )}
-        <ExternalLink href={project.url}>Code on GitHub</ExternalLink>
-      </div>
-    </Sheet>
+    <Dialog.Portal>
+      <Dialog.Overlay className="overlay fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 p-4">
+        <Dialog.Content
+          aria-describedby={undefined}
+          onCloseAutoFocus={onCloseAutoFocus}
+          className={`sheet relative w-full rounded-2xl bg-page p-6 shadow-2xl focus:outline-none sm:p-8 ${pictured ? 'max-w-4xl' : 'max-w-xl'}`}
+        >
+          <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-panel hover:text-ink">
+            <X aria-hidden size={21} />
+          </Dialog.Close>
+          <Dialog.Title className="pr-10 text-[clamp(1.6rem,3vw,2.1rem)] leading-tight">{name}</Dialog.Title>
+          <p className="mt-2 max-w-[62ch] text-soft">{summary}</p>
+          <div className={`mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-6 ${pictured ? 'md:grid-cols-2' : ''}`}>
+            {pictured && <Picture id={id} className={id === 'students' ? '' : 'aspect-[16/10]'} />}
+            <div>
+              <ul className="list-disc space-y-1.5 pl-5 marker:text-fluid">
+                {features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[15px] text-soft">{tools}</p>
+            </div>
+          </div>
+          {note && <p className="mt-5 text-[15px] text-soft">{note}</p>}
+          {id === 'tissue' && <Results />}
+          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+            {onNext && (
+              <button type="button" onClick={onNext} className="button">
+                Show me another
+              </button>
+            )}
+            <ExternalLink href={url}>Code on GitHub</ExternalLink>
+          </div>
+        </Dialog.Content>
+      </Dialog.Overlay>
+    </Dialog.Portal>
   )
 }

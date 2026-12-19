@@ -15,7 +15,15 @@ npm install
 npm run dev
 ```
 
-`npm run lint` checks the code and `npm run build` creates the production files in `dist/`.
+`npm run lint` checks the code, `npm test` runs the crisis check and conversation tests, and `npm run build` creates the production files in `dist/`.
+
+## Chatbot
+
+The chat opens from the button in the corner. It picks from replies written in advance, so nothing typed leaves the browser. Messages flagged by the crisis check are answered with helplines. The check is a list of patterns, so it can miss things.
+
+## Security
+
+`vercel.json` sets the security headers, including a content security policy that only allows scripts from this site. A new outside service has to be added to `connect-src` there. The site has no server code, database or login. The contact form key in `Contact.tsx` is public by design.
 
 ## Getting around
 
@@ -28,7 +36,8 @@ Press Ctrl or Cmd + K for the command palette. Each project has its own link, su
 | `src/data/content.ts` | links, about text, projects, timeline and skills |
 | `src/data/results.ts` | numbers shown in the charts |
 | `public/Yokisha-Poudel-Resume.pdf` | résumé for the website, without a phone number |
-| `src/lib/companion.ts` | crisis check, source lookup and prepared replies behind the chat section |
+| `src/lib/safety.ts` | crisis check that runs before any chat reply |
+| `src/lib/companion.ts` | chooses the prepared chat replies |
 | `src/lib/search.ts` | the BM25 search behind "Ask my portfolio" |
 | `src/components/` | page sections, project pictures and figures |
 | `404.html` | page shown for unknown addresses |

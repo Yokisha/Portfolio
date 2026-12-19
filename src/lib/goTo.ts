@@ -1,4 +1,10 @@
+import { openChat } from './signals'
+
 export function goTo(hash: string, behavior: 'page' | 'smooth' = 'page') {
+  if (hash === '#chat') {
+    openChat()
+    return true
+  }
   const section = document.getElementById(hash.slice(1))
   if (!section) return false
   const root = document.documentElement

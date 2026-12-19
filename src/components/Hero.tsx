@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { hero, links } from '../data/content'
 import { Mountains } from './Mountains'
@@ -51,8 +52,9 @@ export function Hero() {
             <a href="#projects" className="button">
               View my projects
             </a>
-            <a href={links.resume} target="_blank" rel="noreferrer" className="link inline-flex min-h-11 items-center font-semibold">
-              Résumé
+            <a href={links.paper} target="_blank" rel="noreferrer" className="button-outline gap-2">
+              <BookOpen aria-hidden size={18} />
+              Read my paper
             </a>
           </motion.div>
         </div>

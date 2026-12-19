@@ -94,6 +94,9 @@
   h2 {
     @apply text-[clamp(2.2rem,4vw,3.25rem)] leading-tight;
   }
+  main {
+    overflow-x: clip;
+  }
   button {
     cursor: pointer;
   }
@@ -293,6 +296,19 @@
   to {
     transform: translateY(20vh);
     opacity: 0;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .rule::after {
+    animation: draw-rule linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+}
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
   }
 }
 

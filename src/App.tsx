@@ -4,6 +4,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { useSectionTransition } from './hooks/useSectionTransition'
 
+const ChatPopup = lazy(() => import('./components/ChatPopup'))
 const Extras = lazy(() => import('./components/Extras'))
 const Petals = lazy(() => import('./components/Petals'))
 const Sections = lazy(() => import('./components/Sections'))
@@ -29,6 +30,7 @@ export default function App() {
         </Suspense>
         <Suspense>{ready && <Petals />}</Suspense>
       </main>
+      <Suspense>{ready && <ChatPopup />}</Suspense>
       <Suspense>{ready && <Extras />}</Suspense>
     </MotionConfig>
   )

@@ -1,6 +1,7 @@
 import { Menu, Moon, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
+import { links } from '../data/content'
 import { sections } from '../data/sections'
 import { toggleTheme, useTheme } from '../hooks/useTheme'
 import { openPalette } from '../lib/signals'
@@ -18,7 +19,10 @@ function useActiveSection(ready: boolean) {
         ),
       { rootMargin: '-45% 0px -54%' },
     )
-    sections.forEach(({ id }) => observer.observe(document.getElementById(id)!))
+    sections.forEach(({ id }) => {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    })
     return () => observer.disconnect()
   }, [ready])
   return active
@@ -86,11 +90,11 @@ export function Header({ ready }: { ready: boolean }) {
   return (
     <header ref={header} className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-page' : 'border-transparent bg-dawn'}`}>
       <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="#top" className="title text-[1.35rem]">
+        <a href="#top" className="title text-[1.35rem] whitespace-nowrap">
           Yokisha Poudel
         </a>
-        <div className="flex items-center gap-2 md:gap-8">
-          <nav aria-label="Main" className="hidden gap-7 md:flex">
+        <div className="flex items-center gap-2 md:gap-4 lg:gap-8">
+          <nav aria-label="Main" className="hidden gap-3.5 md:flex lg:gap-7">
             {sections.map(({ id, label }) => (
               <a
                 key={id}
@@ -102,6 +106,9 @@ export function Header({ ready }: { ready: boolean }) {
                 {active === id && <motion.span layoutId="section" className="absolute inset-x-0 bottom-0.5 h-0.5 bg-fluid" />}
               </a>
             ))}
+            <a href={links.resume} target="_blank" rel="noreferrer" className="py-2 text-[15px] text-soft transition-colors hover:text-ink">
+              Résumé
+            </a>
           </nav>
           {ready && (
             <button
@@ -146,6 +153,9 @@ export function Header({ ready }: { ready: boolean }) {
                   {label}
                 </a>
               ))}
+              <a href={links.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="block py-3 text-xl">
+                Résumé
+              </a>
             </div>
           </motion.nav>
         )}

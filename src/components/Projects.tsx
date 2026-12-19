@@ -33,7 +33,7 @@ function Lead({ id, flip }: { id: ProjectId; flip: boolean }) {
   const project = projects[id]
   return (
     <div id={`card-${id}`} className="project grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12">
-      <Reveal className={`group lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
+      <Reveal from={flip ? 'right' : 'left'} className={`group lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
         <Picture id={id} className={id === 'ovarhythm' ? 'aspect-[4/3]' : 'aspect-[16/10]'} />
         {id === 'traffic' && (
           <WhenNear className="mt-5 min-h-60">
@@ -41,7 +41,7 @@ function Lead({ id, flip }: { id: ProjectId; flip: boolean }) {
           </WhenNear>
         )}
       </Reveal>
-      <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:pr-6' : 'lg:pl-6'}`}>
+      <Reveal from={flip ? 'left' : 'right'} delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:pr-6' : 'lg:pl-6'}`}>
         <h4 className="title">{project.name}</h4>
         <p className="mt-3 mb-6 text-lg">{project.summary}</p>
         <Facts project={project} />

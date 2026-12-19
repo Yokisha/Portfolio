@@ -113,16 +113,17 @@ export function Contact() {
         </Reveal>
         <Reveal delay={0.15} className="lg:col-span-6 lg:col-start-7">
           <form onSubmit={submit} noValidate className="space-y-5">
+            <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden autoComplete="off" className="hidden" />
             <div className="grid gap-5 sm:grid-cols-2">
               <Field name="name" label="Name" error={errors.name}>
-                <input {...props('name')} autoComplete="name" />
+                <input {...props('name')} maxLength={100} autoComplete="name" />
               </Field>
               <Field name="email" label="Email" error={errors.email}>
-                <input {...props('email')} type="email" autoComplete="email" />
+                <input {...props('email')} maxLength={200} type="email" autoComplete="email" />
               </Field>
             </div>
             <Field name="message" label="Message" error={errors.message}>
-              <textarea {...props('message')} rows={5} />
+              <textarea {...props('message')} maxLength={4000} rows={5} />
             </Field>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <button type="submit" disabled={status === 'sending'} className="button disabled:opacity-60">

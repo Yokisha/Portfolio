@@ -342,7 +342,5 @@ export const skills = [
 ]
 
 export const chat = {
-  intro: 'Talk to a small version of my Mental Health Chatbot. Tell it about your day, ask it a question, or just breathe with it for a moment.',
-  how: 'As in the full project, it looks for signs of crisis before anything else and quotes a reference chapter with the page. The full project writes replies with a language model. Here they are written in advance, so what you type stays in your browser.',
-  limits: 'It is a demo. It can miss things, and it does not replace professional care or someone you trust.',
+  intro: 'Talk to my Mental Health Chatbot. Tell it about your day, ask it a question, or just breathe with it for a moment.',
 }

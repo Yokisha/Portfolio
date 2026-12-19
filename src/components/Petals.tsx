@@ -68,6 +68,7 @@ export default function Petals() {
     )
     let [width, height, frame, before, scrolled] = [0, 0, 0, 0, window.scrollY]
     let covered = false
+    let rest = 0
     let last: { x: number; y: number; time: number } | null = null
 
     function measure() {
@@ -95,7 +96,7 @@ export default function Petals() {
         spin: between(-0.5, 0.5),
         roll: between(0, 6.28),
         turn: between(0.7, 1.7),
-        size: between(15, width < 700 ? 25 : 31),
+        size: between(12, width < 700 ? 27 : 36),
         kind: Math.floor(Math.random() * 3),
         age: 0,
         front,
@@ -104,7 +105,7 @@ export default function Petals() {
 
     function flurry() {
       const small = width < 700
-      const count = Math.min(small ? 10 : 18, (small ? 18 : 32) - petals.current.length)
+      const count = Math.min(small ? 16 : 32, (small ? 30 : 64) - petals.current.length)
       for (let i = 0; i < count; i++) add(Math.random() * width, height * (0.5 - (1.5 * (i + Math.random())) / count), 0, 50)
       wake()
     }
@@ -112,6 +113,11 @@ export default function Petals() {
     function draw(stamp: number) {
       const step = Math.min(0.04, (stamp - before) / 1000)
       before = stamp
+      rest -= step
+      if (rest < 0 && petals.current.length < (width < 700 ? 14 : 28)) {
+        rest = between(0.2, 0.7)
+        add(Math.random() * width, -36, 0, 40)
+      }
       back.clearRect(0, 0, width, height)
       if (covered) front.clearRect(0, 0, width, height)
       covered = false
@@ -139,7 +145,7 @@ export default function Petals() {
         context.drawImage(sprites[petal.kind][face < 0 ? 1 : 0], -petal.size / 2, -petal.size / 2, petal.size, petal.size)
         context.restore()
       }
-      frame = petals.current.length ? requestAnimationFrame(draw) : 0
+      frame = requestAnimationFrame(draw)
     }
 
     function wake() {
@@ -171,8 +177,8 @@ export default function Petals() {
       if (surface!.closest('main')?.contains(event.target as Node) !== true) return
       push(event.clientX, event.clientY, 0, -180, 200)
       if (event.pointerType !== 'touch') return
-      while (petals.current.length > 24) petals.current.shift()
-      for (let i = 0; i < 4; i++) add(event.clientX, event.clientY, between(-150, 150), between(-190, -70), true)
+      while (petals.current.length > 40) petals.current.shift()
+      for (let i = 0; i < 6; i++) add(event.clientX, event.clientY, between(-150, 150), between(-190, -70), true)
       wake()
     }
 
