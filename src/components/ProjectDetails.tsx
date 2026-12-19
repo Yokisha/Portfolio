@@ -12,11 +12,11 @@ type SheetProps = { title: string; children: ReactNode; onCloseAutoFocus?: (even
 export function Sheet({ title, children, onCloseAutoFocus }: SheetProps) {
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className="overlay fixed inset-0 z-50 bg-black/60" />
+      <Dialog.Overlay className="overlay veil fixed inset-0 z-50" />
       <Dialog.Content
         aria-describedby={undefined}
         onCloseAutoFocus={onCloseAutoFocus}
-        className="sheet fixed inset-x-0 top-[4svh] bottom-0 z-50 mx-auto w-full max-w-4xl overflow-y-auto overscroll-contain rounded-t-sm bg-page focus:outline-none md:top-[6svh]"
+        className="sheet fixed inset-x-0 top-[4svh] bottom-0 z-50 mx-auto w-full max-w-4xl overflow-y-auto overscroll-contain rounded-t-2xl border border-b-0 border-line bg-linear-to-b from-lavender to-page to-[32rem] shadow-2xl focus:outline-none md:top-[6svh]"
       >
         <div className="sticky top-0 z-10 flex h-0 justify-end">
           <Dialog.Close aria-label="Close" className="mt-4 mr-4 grid size-12 place-items-center rounded-full bg-page text-ink">
@@ -82,13 +82,13 @@ export function ProjectDetails({ project, onNext, onCloseAutoFocus }: DetailsPro
   const pictured = !groups.some(({ rows }) => rows.includes(id))
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className="overlay fixed inset-0 z-50 grid place-items-center overflow-y-auto bg-black/60 p-4">
+      <Dialog.Overlay className="overlay veil fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
         <Dialog.Content
           aria-describedby={undefined}
           onCloseAutoFocus={onCloseAutoFocus}
-          className={`sheet relative w-full rounded-2xl bg-page p-6 shadow-2xl focus:outline-none sm:p-8 ${pictured ? 'max-w-4xl' : 'max-w-xl'}`}
+          className={`sheet relative w-full rounded-2xl border border-line bg-linear-to-b from-lavender to-page p-6 shadow-2xl focus:outline-none sm:p-8 ${pictured ? 'max-w-4xl' : 'max-w-xl'}`}
         >
-          <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-panel hover:text-ink">
+          <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-page/60 hover:text-ink">
             <X aria-hidden size={21} />
           </Dialog.Close>
           <Dialog.Title className="pr-10 text-[clamp(1.6rem,3vw,2.1rem)] leading-tight">{name}</Dialog.Title>

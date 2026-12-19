@@ -27,6 +27,7 @@
   --petal-3: #f3e1e1;
   --petal-3-base: #c99aa4;
   --peak: #8c3a50;
+  --veil: rgb(214 170 180 / 0.72);
 }
 
 :root[data-theme='dark'] {
@@ -53,6 +54,7 @@
   --petal-2-base: #823a4e;
   --petal-3: #e2aab4;
   --petal-3-base: #a9616f;
+  --veil: rgb(34 7 15 / 0.72);
 }
 
 @theme inline {
@@ -130,6 +132,11 @@
   font-size: clamp(1.5rem, 2.3vw, 1.85rem);
   line-height: 1.2;
   letter-spacing: -0.01em;
+}
+
+@utility veil {
+  background-color: var(--veil);
+  backdrop-filter: blur(5px);
 }
 
 @utility button {
