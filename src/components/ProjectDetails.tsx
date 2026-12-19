@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { ChevronDown, X } from 'lucide-react'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
-import { groups, type Project } from '../data/content'
+import type { Project } from '../data/content'
 import { ExternalLink } from './ExternalLink'
 import { Picture } from './Picture'
 
@@ -32,30 +32,6 @@ export function Sheet({ title, children, onCloseAutoFocus }: SheetProps) {
   )
 }
 
-export function Facts({ project }: { project: Project }) {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h4 className="font-semibold">The problem</h4>
-        <p className="mt-1 max-w-[62ch] text-soft">{project.problem}</p>
-      </div>
-      <div>
-        <h4 className="font-semibold">What it does</h4>
-        <ul className="mt-1 max-w-[62ch] list-disc space-y-1 pl-5 text-soft marker:text-fluid">
-          {project.features.map((feature) => (
-            <li key={feature}>{feature}</li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <h4 className="font-semibold">Built with</h4>
-        <p className="mt-1 text-soft">{project.tools}</p>
-      </div>
-      {project.note && <p className="max-w-[62ch] border-l-2 border-fluid pl-4 text-[15px]">{project.note}</p>}
-    </div>
-  )
-}
-
 function Results() {
   const [open, setOpen] = useState(false)
   return (
@@ -79,40 +55,41 @@ type DetailsProps = { project: Project; onNext?: () => void; onCloseAutoFocus: (
 
 export function ProjectDetails({ project, onNext, onCloseAutoFocus }: DetailsProps) {
   const { id, name, summary, features, tools, note, url } = project
-  const pictured = !groups.some(({ rows }) => rows.includes(id))
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="overlay veil fixed inset-0 z-50 grid place-items-center overflow-y-auto p-4">
         <Dialog.Content
           aria-describedby={undefined}
           onCloseAutoFocus={onCloseAutoFocus}
-          className={`sheet relative w-full rounded-2xl border border-line bg-linear-to-b from-lavender to-page p-6 shadow-2xl focus:outline-none sm:p-8 ${pictured ? 'max-w-4xl' : 'max-w-xl'}`}
+          className="sheet relative flex h-[min(37rem,calc(100dvh-2rem))] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-line bg-linear-to-b from-lavender to-page shadow-2xl focus:outline-none"
         >
-          <Dialog.Close aria-label="Close" className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-page/60 hover:text-ink">
+          <Dialog.Close aria-label="Close" className="absolute top-3 right-3 z-1 grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-page/60 hover:text-ink">
             <X aria-hidden size={21} />
           </Dialog.Close>
-          <Dialog.Title className="pr-10 text-[clamp(1.6rem,3vw,2.1rem)] leading-tight">{name}</Dialog.Title>
-          <p className="mt-2 max-w-[62ch] text-soft">{summary}</p>
-          <div className={`mt-6 grid grid-cols-[minmax(0,1fr)] items-center gap-x-8 gap-y-6 ${pictured ? 'md:grid-cols-2' : ''}`}>
-            {pictured && <Picture id={id} className={id === 'students' ? '' : 'aspect-[16/10]'} />}
-            <div>
-              <ul className="list-disc space-y-1.5 pl-5 marker:text-fluid">
-                {features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[15px] text-soft">{tools}</p>
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 sm:p-8">
+            <Dialog.Title className="pr-10 text-[clamp(1.6rem,3vw,2.1rem)] leading-tight">{name}</Dialog.Title>
+            <p className="mt-2 max-w-[62ch] text-soft">{summary}</p>
+            <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-6 md:grid-cols-2">
+              <Picture id={id} className="h-52 md:aspect-[16/10] md:h-auto" />
+              <div>
+                <ul className="list-disc space-y-1.5 pl-5 marker:text-fluid">
+                  {features.map((feature) => (
+                    <li key={feature}>{feature}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-[15px] text-soft">{tools}</p>
+              </div>
             </div>
+            {note && <p className="mt-5 text-[15px] text-soft">{note}</p>}
+            {id === 'tissue' && <Results />}
           </div>
-          {note && <p className="mt-5 text-[15px] text-soft">{note}</p>}
-          {id === 'tissue' && <Results />}
-          <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+          <div className="flex min-h-18 shrink-0 items-center justify-between gap-4 border-t border-line px-5 sm:px-8">
+            <ExternalLink href={url}>Code on GitHub</ExternalLink>
             {onNext && (
-              <button type="button" onClick={onNext} className="button">
+              <button type="button" onClick={onNext} className="button max-sm:px-5 max-sm:text-[15px]">
                 Show me another
               </button>
             )}
-            <ExternalLink href={url}>Code on GitHub</ExternalLink>
           </div>
         </Dialog.Content>
       </Dialog.Overlay>

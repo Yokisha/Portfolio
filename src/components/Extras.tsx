@@ -53,11 +53,9 @@ export default function Extras() {
       timer = window.setTimeout(() => setMessage(''), 2500)
     }
     window.addEventListener('keydown', press)
-    signals.addEventListener('palette', show)
     signals.addEventListener('toast', say)
     return () => {
       window.removeEventListener('keydown', press)
-      signals.removeEventListener('palette', show)
       signals.removeEventListener('toast', say)
       clearTimeout(timer)
     }
@@ -72,7 +70,7 @@ export default function Extras() {
       )}
       <p
         role="status"
-        className={`pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 py-2.5 text-[15px] font-medium transition-opacity duration-200 ${message ? 'bg-button text-on-button opacity-100' : 'opacity-0'}`}
+        className={`pointer-events-none fixed bottom-24 left-1/2 z-50 -translate-x-1/2 rounded-full px-5 md:bottom-6 py-2.5 text-[15px] font-medium transition-opacity duration-200 ${message ? 'bg-button text-on-button opacity-100' : 'opacity-0'}`}
       >
         {message}
       </p>

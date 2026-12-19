@@ -8,7 +8,7 @@ const PAINT = ['#d99aa8', '#fcf8f7', '#e8c496', '#e9c9cf']
 
 type Car = { id: number; lane: number; speed: number }
 
-export function TrafficToy({ compact = false }: { compact?: boolean }) {
+export function TrafficToy() {
   const still = useReducedMotion()
   const started = useRef(false)
   const next = useRef(0)
@@ -19,7 +19,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
 
   function record(seconds: number) {
     setCount((previous) => previous + 1)
-    setReading(`${GAP} m in ${seconds.toFixed(2)} s, so about ${Math.round((GAP / seconds) * 3.6)} km/h`)
+    setReading(`about ${Math.round((GAP / seconds) * 3.6)} km/h`)
   }
 
   function send() {
@@ -30,7 +30,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
   }
 
   function start() {
-    if (!compact || still || started.current) return
+    if (still || started.current) return
     started.current = true
     send()
   }
@@ -46,14 +46,11 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
   }
 
   return (
-    <motion.div onViewportEnter={start} viewport={{ amount: 0.6 }}>
-      {!compact && (
-        <>
-          <h4 className="text-[1.35rem] font-semibold">How the speed is measured</h4>
-          <p className="mt-1">Send cars over the two lines. The time between A and B gives the speed. This is a simplified illustration, not the program itself.</p>
-        </>
-      )}
-      <div className={`relative overflow-hidden rounded-xl bg-[#51404a] ${compact ? 'h-32' : 'mt-4 h-48'}`}>
+    <motion.div
+      onViewportEnter={start}
+      viewport={{ amount: 0.6 }}
+      className="relative size-full overflow-hidden rounded-xl bg-[#51404a]"
+    >
         {[1, 2].map((lane) => (
           <span key={lane} className="absolute inset-x-0 border-t-4 border-dashed border-white/30" style={{ top: `${lane * 33.3}%` }} />
         ))}
@@ -65,7 +62,7 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
         {cars.map(({ id, lane, speed }) => (
           <motion.span
             key={id}
-            className={`absolute -translate-x-full rounded-lg ${compact ? 'h-6 w-11' : 'h-8 w-14'}`}
+            className="absolute h-9 w-16 -translate-x-full rounded-lg"
             style={{ top: `${lane * 33.3 + 7}%`, backgroundColor: PAINT[id % PAINT.length] }}
             initial={{ left: '0%' }}
             animate={{ left: '125%' }}
@@ -76,16 +73,17 @@ export function TrafficToy({ compact = false }: { compact?: boolean }) {
             <i className="absolute inset-y-1 right-3 w-4 rounded bg-[#35222b]/60" />
           </motion.span>
         ))}
-      </div>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={send} className={compact ? 'button-outline' : 'button'}>
-          Send a car
-        </motion.button>
-        <p role="status" className="font-medium tabular-nums">
-          {count ? `${count} counted. Last one: ${reading}` : 'No cars counted yet'}
-        </p>
-      </div>
-      {compact && <p className="mt-3 text-sm text-soft">A simplified illustration, not the program itself.</p>}
+      <p role="status" className="absolute bottom-3 left-3 max-w-[calc(100%-9.5rem)] rounded-lg bg-[#35222b]/85 px-3 py-1.5 text-[13px] leading-snug text-white tabular-nums">
+        {count ? `${count} counted. Last: ${reading}` : 'A small simulation. Send a car.'}
+      </p>
+      <motion.button
+        type="button"
+        whileTap={{ scale: 0.92 }}
+        onClick={send}
+        className="absolute right-3 bottom-3 z-1 min-h-11 rounded-full bg-[#fcf8f7] px-4 text-[15px] font-semibold text-[#7d2840]"
+      >
+        Send a car
+      </motion.button>
     </motion.div>
   )
 }

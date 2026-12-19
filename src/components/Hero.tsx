@@ -17,7 +17,7 @@ export function Hero() {
   const drift = useTransform(scrollY, [0, 900], [0, 110])
 
   return (
-    <section id="top" className="flow relative overflow-hidden pb-40 [--from:var(--dawn)] [--to:var(--page)] md:pb-[19vw]">
+    <section id="top" className="flow relative overflow-hidden pb-28 [--from:var(--dawn)] [--to:var(--page)] md:pb-[19vw]">
       <motion.div style={{ y: drift }} className="absolute inset-0 -z-1">
         <motion.div
           initial={{ opacity: 0, y: 90 }}
@@ -29,9 +29,9 @@ export function Hero() {
         </motion.div>
       </motion.div>
       <div className="absolute inset-x-0 bottom-0 -z-1 h-[38%] bg-linear-to-b from-transparent to-page md:h-[26%]" />
-      <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pt-10 md:grid-cols-12 md:gap-8 md:pt-14">
-        <div className="md:col-span-7">
-          <h1 aria-label="Yokisha Poudel" className="text-[clamp(3.6rem,9vw,7.75rem)] leading-[0.98]">
+      <div className="shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-6 pt-5 md:grid-cols-12 md:gap-8 md:pt-14">
+        <div className="max-md:contents md:col-span-7">
+          <h1 aria-label="Yokisha Poudel" className="text-[clamp(3.6rem,9vw,7.75rem)] leading-[0.98] max-md:text-[clamp(3.1rem,17vw,4.6rem)]">
             {['Yokisha', 'Poudel'].map((word, index) => (
               <span key={word} aria-hidden className="-mt-[0.12em] -mb-[0.2em] block overflow-hidden pt-[0.12em] pb-[0.2em]">
                 <motion.span
@@ -45,14 +45,14 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <motion.p {...rise(0.45)} className="mt-8 max-w-[34ch] text-[clamp(1.25rem,1.9vw,1.55rem)] leading-normal">
+          <motion.p {...rise(0.45)} className="order-2 max-w-[34ch] text-[clamp(1.25rem,1.9vw,1.55rem)] leading-normal md:mt-8">
             {hero}
           </motion.p>
-          <motion.div {...rise(0.6)} className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href="#projects" className="button">
+          <motion.div {...rise(0.6)} className="order-3 flex flex-wrap items-center gap-x-3 gap-y-3 md:mt-9 md:gap-x-7">
+            <a href="#projects" className="button max-md:px-5 max-md:text-[15px]">
               View my projects
             </a>
-            <a href={links.paper} target="_blank" rel="noreferrer" className="button-outline gap-2">
+            <a href={links.paper} target="_blank" rel="noreferrer" className="button-outline gap-2 max-md:px-4 max-md:text-[15px]">
               <BookOpen aria-hidden size={18} />
               Read my paper
             </a>
@@ -62,7 +62,7 @@ export function Hero() {
           initial={{ y: 24 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.9, ease }}
-          className="w-full max-w-[26rem] md:col-span-5 md:justify-self-end"
+          className="order-1 w-full max-w-[26rem] md:order-none md:col-span-5 md:justify-self-end"
         >
           <Portrait />
         </motion.div>

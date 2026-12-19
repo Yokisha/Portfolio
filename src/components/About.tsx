@@ -6,6 +6,7 @@ import sun from '../assets/sun.webp'
 import view from '../assets/view.webp'
 import { about, chapters, type Chapter } from '../data/content'
 import { Reveal, Unveil } from './Reveal'
+import { Swipe } from './Swipe'
 import { WhenNear } from './WhenNear'
 
 const AskPortfolio = lazy(() => import('./AskPortfolio').then((module) => ({ default: module.AskPortfolio })))
@@ -28,7 +29,7 @@ export function About() {
             {about}
           </p>
         </Reveal>
-        <div className="mt-14 grid grid-cols-[minmax(0,1fr)] gap-8 md:mt-20 md:grid-cols-12">
+        <div className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-8 md:mt-20 md:grid-cols-12">
           <div className="hidden md:col-span-5 md:block">
             <Unveil className="sticky top-28 rounded-xl">
               <div className="relative aspect-[4/5] max-h-[calc(100svh-9rem)] w-full">
@@ -51,7 +52,7 @@ export function About() {
               </div>
             </Unveil>
           </div>
-          <div className="space-y-16 md:col-span-6 md:col-start-7 md:space-y-32 md:py-12">
+          <Swipe label="My story" wrapper="md:col-span-6 md:col-start-7" className="md:space-y-32 md:py-12">
             {chapters.map(({ title, text, photo }, index) => {
               const { src, alt, position = '' } = photos[photo]
               return (
@@ -61,12 +62,12 @@ export function About() {
                   onViewportLeave={() => setCurrent((previous) => Math.max(0, Math.min(previous, index - 1)))}
                   viewport={{ margin: '99999px 0px -50% 0px' }}
                 >
-                  <Unveil className="mb-7 rounded-xl md:hidden">
+                  <Unveil className="mb-5 rounded-xl md:hidden">
                     <img src={src} alt={alt} loading="lazy" className={`aspect-[5/4] w-full object-cover ${position}`} />
                   </Unveil>
                   <Reveal>
                     <h3 className="title">{title}</h3>
-                    <div className="mt-4 space-y-4 text-lg">
+                    <div className="mt-3 space-y-3 md:mt-4 md:space-y-4 md:text-lg">
                       {text.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
@@ -75,9 +76,9 @@ export function About() {
                 </motion.article>
               )
             })}
-          </div>
+          </Swipe>
         </div>
-        <WhenNear className="mt-16 min-h-[22rem] md:mt-20 md:min-h-72">
+        <WhenNear className="mt-12 min-h-[22rem] md:mt-20 md:min-h-72">
           <AskPortfolio />
         </WhenNear>
       </div>

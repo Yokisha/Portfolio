@@ -91,30 +91,26 @@ export function Contact() {
   }
 
   return (
-    <footer id="contact" className="flow relative overflow-hidden pt-20 [--from:var(--page)] [--to:var(--dawn)] lg:pt-28">
-      <Mountains className="mountain-end -z-1" />
-      <div className="shell relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
+    <footer id="contact" className="flow relative overflow-hidden pt-14 md:pt-20 [--from:var(--page)] [--to:var(--dawn)] lg:pt-20">
+      <Mountains className="mountain-end -z-1 max-md:bottom-[calc(3.75rem+env(safe-area-inset-bottom))]" />
+      <div className="shell relative grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-9 lg:grid-cols-12">
         <Reveal className="lg:col-span-5">
           <h2 className="rule">Say hello</h2>
-          <p className="mt-6 max-w-[46ch]">{contact}</p>
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
-            <a href={`mailto:${links.email}`} className="link inline-flex min-h-11 items-center text-[clamp(1.2rem,2vw,1.5rem)]">
+          <p className="mt-5 max-w-[46ch]">{contact}</p>
+          <div className="mt-5 flex items-center gap-3">
+            <a href={`mailto:${links.email}`} className="link inline-flex min-h-11 items-center text-[clamp(1.15rem,2vw,1.4rem)]">
               {links.email}
             </a>
-            <button type="button" onClick={copyEmail} className="link inline-flex min-h-11 items-center gap-2 text-[15px] font-medium">
-              <Copy aria-hidden size={16} />
-              Copy email
+            <button type="button" onClick={copyEmail} aria-label="Copy email" title="Copy email" className="grid size-11 shrink-0 place-items-center rounded-full text-fluid transition hover:bg-dawn active:scale-90">
+              <Copy aria-hidden size={18} />
             </button>
           </div>
           <Socials />
-          <a href={links.resume} target="_blank" rel="noreferrer" className="link mt-9 inline-flex min-h-11 items-center font-semibold">
-            View my résumé
-          </a>
         </Reveal>
         <Reveal delay={0.15} className="lg:col-span-6 lg:col-start-7">
-          <form onSubmit={submit} noValidate className="space-y-5">
+          <form onSubmit={submit} noValidate className="space-y-4">
             <input type="checkbox" name="botcheck" tabIndex={-1} aria-hidden autoComplete="off" className="hidden" />
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               <Field name="name" label="Name" error={errors.name}>
                 <input {...props('name')} maxLength={100} autoComplete="name" />
               </Field>
@@ -123,7 +119,7 @@ export function Contact() {
               </Field>
             </div>
             <Field name="message" label="Message" error={errors.message}>
-              <textarea {...props('message')} maxLength={4000} rows={5} />
+              <textarea {...props('message')} maxLength={4000} rows={4} />
             </Field>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <button type="submit" disabled={status === 'sending'} className="button disabled:opacity-60">
@@ -137,7 +133,7 @@ export function Contact() {
           </form>
         </Reveal>
       </div>
-      <div className="shell relative mt-44 pb-8 md:mt-[22vw]">
+      <div className="shell relative mt-36 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:mt-[17vw] md:pb-8">
         <p className="text-sm">© {new Date().getFullYear()} Yokisha Poudel</p>
       </div>
     </footer>

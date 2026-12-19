@@ -75,7 +75,7 @@ export function Portrait() {
       aria-label={`Show another photo of Yokisha. Photo ${(turn % photos.length) + 1} of ${photos.length}`}
       whileHover="hover"
       whileTap={{ scale: 0.98 }}
-      className="relative block touch-pan-y select-none aspect-[4/5] w-full overflow-hidden rounded-xl"
+      className="relative block touch-pan-y select-none aspect-[4/5] w-full overflow-hidden rounded-xl max-md:aspect-auto max-md:h-[50svh] max-md:min-h-72"
     >
       <AnimatePresence initial={false}>
         <motion.img
@@ -90,7 +90,7 @@ export function Portrait() {
           animate={{ clipPath: 'circle(145% at 90% 93%)' }}
           exit={{ opacity: 0.999 }}
           transition={{ duration: still ? 0 : 0.8, ease: [0.5, 0, 0.2, 1] }}
-          className="absolute inset-0 size-full object-cover object-[42%_50%]"
+          className="absolute inset-0 size-full object-cover object-[42%_50%] max-md:object-[42%_25%]"
         />
       </AnimatePresence>
       <span className="absolute right-4 bottom-4 flex items-center gap-2 rounded-full bg-button px-4 py-2.5 text-[15px] font-medium text-on-button dark:bg-page dark:text-ink">
@@ -100,7 +100,7 @@ export function Portrait() {
         More of me
       </span>
     </motion.button>
-    <div aria-hidden className="mt-4 flex justify-end gap-2 pr-1">
+    <div aria-hidden className="mt-3 flex justify-end md:mt-4 gap-2 pr-1">
       {photos.map(({ src }, index) => (
         <span
           key={src}

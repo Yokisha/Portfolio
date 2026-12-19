@@ -1,11 +1,11 @@
 import { MessageCircleHeart, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
+import { useConversation } from '../lib/conversation'
 import { signals } from '../lib/signals'
 
 const Companion = lazy(() => import('./Companion'))
 
-const KEY = 'chat-invited'
 const pop = {
   initial: { opacity: 0, y: 28, scale: 0.9 },
   animate: { opacity: 1, y: 0, scale: 1 },
@@ -13,29 +13,15 @@ const pop = {
   transition: { type: 'spring', stiffness: 260, damping: 24 },
 } as const
 
-function invited() {
-  try {
-    return sessionStorage.getItem(KEY) !== null
-  } catch {
-    return false
-  }
-}
-
-function remember() {
-  try {
-    sessionStorage.setItem(KEY, '1')
-  } catch {
-    return
-  }
-}
-
 export default function ChatPopup() {
-  const [view, setView] = useState<'closed' | 'invite' | 'chat'>(() => (location.hash === '#chat' ? 'chat' : 'closed'))
+  const [view, setView] = useState<'closed' | 'preview' | 'chat'>(() => (location.hash === '#chat' ? 'chat' : 'closed'))
+  const { urgent } = useConversation()
   const panel = useRef<HTMLElement>(null)
   const launcher = useRef<HTMLButtonElement>(null)
+  const opener = useRef<HTMLElement | null>(null)
 
   const open = useCallback(() => {
-    remember()
+    if (document.activeElement instanceof HTMLElement) opener.current = document.activeElement
     setView('chat')
   }, [])
 
@@ -45,54 +31,61 @@ export default function ChatPopup() {
   }, [open])
 
   useEffect(() => {
-    if (invited()) return
     const timer = setTimeout(() => {
-      remember()
-      setView((now) => (now === 'closed' ? 'invite' : now))
-    }, 5000)
+      if (!document.querySelector('[role=dialog]')) setView((now) => (now === 'closed' ? 'preview' : now))
+    }, 700)
     return () => clearTimeout(timer)
+  }, [])
+
+  useEffect(() => {
+    if (view !== 'preview') return
+    const timer = setTimeout(() => setView((now) => (now === 'preview' ? 'closed' : now)), 5000)
+    return () => clearTimeout(timer)
+  }, [view])
+
+  const stay = () => setView((now) => (now === 'preview' ? 'chat' : now))
+
+  const focusBack = useCallback(() => {
+    requestAnimationFrame(() => (launcher.current?.offsetParent ? launcher : opener).current?.focus({ preventScroll: true }))
   }, [])
 
   function close() {
     setView('closed')
-    requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }))
+    focusBack()
   }
 
+  const shown = view !== 'closed'
+  useEffect(() => {
+    if (!shown || urgent) return
+    const start = window.scrollY
+    function hide() {
+      if (Math.abs(window.scrollY - start) < 60) return
+      const field = panel.current?.querySelector('input, textarea') as HTMLInputElement | null
+      const typing = field === document.activeElement && matchMedia('(pointer: coarse)').matches
+      if (field?.value || typing) return
+      const inside = panel.current?.contains(document.activeElement)
+      setView('closed')
+      if (inside) focusBack()
+    }
+    window.addEventListener('scroll', hide, { passive: true })
+    return () => window.removeEventListener('scroll', hide)
+  }, [shown, urgent, focusBack])
+
   return (
-    <div className="pointer-events-none fixed inset-x-3 bottom-3 z-30 flex flex-col items-end gap-3 sm:inset-x-auto sm:right-6 sm:bottom-6 print:hidden">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-end gap-3 md:inset-x-auto md:right-6 md:bottom-6 md:z-30 print:hidden">
       <AnimatePresence mode="popLayout">
-        {view === 'invite' && (
-          <motion.section
-            key="invite"
-            {...pop}
-            role="status"
-            className="pointer-events-auto relative w-full max-w-[21rem] origin-bottom-right rounded-2xl rounded-br-md border border-line bg-page p-5 shadow-2xl"
-          >
-            <button type="button" onClick={close} aria-label="Dismiss" className="absolute top-2 right-2 grid size-10 place-items-center rounded-full text-soft hover:text-ink">
-              <X aria-hidden size={18} />
-            </button>
-            <p className="title pr-8 text-[1.3rem]">How are you, really?</p>
-            <p className="mt-2">Would you like to try my mental health chatbot? You can talk, ask a question, or just breathe for a minute.</p>
-            <div className="mt-4 flex flex-wrap items-center gap-x-5">
-              <button type="button" onClick={open} className="button min-h-11 px-5">
-                Yes, let’s talk
-              </button>
-              <button type="button" onClick={close} className="link min-h-11 font-medium">
-                Maybe later
-              </button>
-            </div>
-          </motion.section>
-        )}
-        {view === 'chat' && (
+        {view !== 'closed' && (
           <motion.section
             key="chat"
             {...pop}
             ref={panel}
             tabIndex={-1}
             aria-label="Mental Health Chatbot"
-            onAnimationStart={() => !panel.current?.contains(document.activeElement) && panel.current?.focus({ preventScroll: true })}
+            onAnimationStart={() => view === 'chat' && !panel.current?.contains(document.activeElement) && panel.current?.focus({ preventScroll: true })}
             onKeyDown={(event) => event.key === 'Escape' && close()}
-            className="pointer-events-auto flex h-[min(40rem,calc(100dvh-6.5rem))] w-full origin-bottom-right flex-col overflow-hidden rounded-2xl border border-line bg-page shadow-2xl focus:outline-none sm:w-[25rem]"
+            onPointerDown={stay}
+            onFocusCapture={stay}
+            className={`pointer-events-auto flex w-full origin-bottom flex-col overflow-hidden rounded-t-2xl border border-line bg-page pb-[env(safe-area-inset-bottom)] shadow-2xl transition-[height] duration-300 focus:outline-none md:h-[min(40rem,calc(100dvh-6.5rem))] md:w-[25rem] md:origin-bottom-right md:rounded-2xl md:pb-0 ${view === 'preview' ? 'h-[min(31rem,72dvh)] max-[359px]:h-[calc(100dvh-2.5rem)]' : 'h-[calc(100dvh-2.5rem)]'}`}
           >
             <header className="flex items-center justify-between border-b border-line bg-dawn py-2 pr-2 pl-5">
               <p className="title text-[1.2rem]">Mental Health Chatbot</p>
@@ -105,35 +98,30 @@ export default function ChatPopup() {
             </Suspense>
           </motion.section>
         )}
-        {view !== 'chat' && (
+        {view === 'closed' && (
           <motion.button
             key="launcher"
             ref={launcher}
             type="button"
             onClick={open}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0 }}
+            aria-label="Talk to my chatbot"
+            title="Talk to my chatbot"
+            initial={{ opacity: 0, y: 90 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 90 }}
             whileHover={{ scale: 1.05, y: -3 }}
             whileTap={{ scale: 0.92 }}
             transition={{ type: 'spring', stiffness: 320, damping: 20 }}
-            className="pointer-events-auto relative flex min-h-16 items-center gap-3 rounded-full border-2 border-page bg-button py-2 pr-6 pl-3 text-[17px] font-semibold text-on-button shadow-2xl"
+            className="pointer-events-auto relative hidden rounded-full border border-fluid/25 bg-dawn p-1.5 shadow-lg md:block"
           >
             <motion.span
               aria-hidden
-              className="absolute inset-0 -z-1 rounded-full bg-button"
-              animate={{ scaleX: [1, 1.14], scaleY: [1, 1.4], opacity: [0.45, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 1.2, ease: 'easeOut' }}
-            />
-            <motion.span
-              aria-hidden
-              className="grid size-11 place-items-center rounded-full bg-on-button text-button"
+              className="grid size-11 place-items-center rounded-full bg-button text-on-button"
               animate={{ rotate: [0, -12, 10, -6, 0] }}
               transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 5 }}
             >
               <MessageCircleHeart size={25} />
             </motion.span>
-            Talk to my chatbot
           </motion.button>
         )}
       </AnimatePresence>

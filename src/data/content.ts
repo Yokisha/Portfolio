@@ -2,6 +2,8 @@ export const links = {
   email: 'yokishaa.poudel@gmail.com',
   github: 'https://github.com/Yokisha',
   linkedin: 'https://www.linkedin.com/in/yokisha-p-873a382a0',
+  instagram: 'https://www.instagram.com/yokishaaa',
+  facebook: 'https://www.facebook.com/yokisha.poudel.2025',
   scholar: 'https://scholar.google.com/citations?user=tlk6EDcAAAAJ',
   resume: '/Yokisha-Poudel-Resume.pdf',
   paper: 'https://doi.org/10.3126/jhce.v1i1.100223',
@@ -103,7 +105,7 @@ export type Project = {
   id: ProjectId
   name: string
   summary: string
-  problem: string
+  tag: string
   features: string[]
   tools: string
   url: string
@@ -114,8 +116,8 @@ export const projects: Record<ProjectId, Project> = {
   ovarhythm: {
     id: 'ovarhythm',
     name: 'OvaRhythm',
+    tag: 'Cycle tracking, with a chatbot that understands romanized Nepali',
     summary: 'A menstrual health app that estimates the next cycle and answers questions in English and romanized Nepali.',
-    problem: 'Cycles vary in length, so one fixed number is a poor guide. People also need answers in the language they actually type.',
     features: [
       'Estimates the next period and ovulation date from the previous five cycle lengths',
       'Records symptoms alongside each cycle',
@@ -128,8 +130,8 @@ export const projects: Record<ProjectId, Project> = {
   tissue: {
     id: 'tissue',
     name: 'Reliability of Cancer Tissue Classifiers',
+    tag: 'Does the model know when it is unsure?',
     summary: 'Tests whether a tissue classifier still knows when it is unsure, once the patients change.',
-    problem: 'A classifier can do well on familiar images, then fail on a new group of patients while still sounding confident.',
     features: [
       'Ten networks trained on colorectal cancer slides and tested on an external patient cohort',
       'Measures both accuracy and how often the stated confidence holds',
@@ -141,8 +143,8 @@ export const projects: Record<ProjectId, Project> = {
   medscan: {
     id: 'medscan',
     name: 'MedScan',
+    tag: 'Three networks read one eye scan',
     summary: 'The web interface for my retinal study. It runs three networks on one scan and shows the results side by side.',
-    problem: 'Scores alone do not show where two segmentation models disagree. Seeing their outlines next to each other does.',
     features: [
       'Upload a retinal scan and choose which models to run',
       'Compare the original with the output of U-Net, U-Net++ and Y-Net',
@@ -155,8 +157,8 @@ export const projects: Record<ProjectId, Project> = {
   chatbot: {
     id: 'chatbot',
     name: 'Mental Health Chatbot',
+    tag: 'Checks for a crisis before it replies',
     summary: 'Checks every message for crisis language first, then grounds its reply in a reference text.',
-    problem: 'A general chatbot may answer a person in crisis as if it were any other message.',
     features: [
       'Crisis check runs before any reply is written',
       'Retrieves passages from a reference PDF to support the answer',
@@ -169,8 +171,8 @@ export const projects: Record<ProjectId, Project> = {
   pagefinder: {
     id: 'pagefinder',
     name: 'Page Finder',
+    tag: 'Finds the exact sentence and its page',
     summary: 'Ask a question about a set of PDFs and get the exact sentence, with its page number.',
-    problem: 'Tools that write an answer can also make one up, and checking it means searching the document anyway.',
     features: [
       'Quotes the document word for word and names the page',
       'Says the answer was not found when nothing matches',
@@ -182,8 +184,8 @@ export const projects: Record<ProjectId, Project> = {
   traffic: {
     id: 'traffic',
     name: 'Slit-scan Traffic Counter',
+    tag: 'Counts cars from two lines of pixels',
     summary: 'Counts vehicles and measures their speed from two lines of pixels.',
-    problem: 'Most video counters process every full frame with a neural network. This project asks how far two thin lines across the road can go.',
     features: [
       'Turns two lines of video into one long image in which each vehicle is a shape',
       'Works out speed from the delay between the lines',
@@ -196,8 +198,8 @@ export const projects: Record<ProjectId, Project> = {
   notes: {
     id: 'notes',
     name: 'Note Trail',
+    tag: 'Follow the links between your own notes',
     summary: 'Answers a question with sections of your own notes, ranked by how they connect.',
-    problem: 'Keyword search misses a note that matters but uses different words. The links between notes can lead to it.',
     features: [
       'Joins sections, words and linked notes into one graph',
       'Ranks sections with a random walk that starts from the question',
@@ -209,8 +211,8 @@ export const projects: Record<ProjectId, Project> = {
   students: {
     id: 'students',
     name: 'Student Performance Fairness',
+    tag: 'Is an early warning fair to every student?',
     summary: 'Predicts which students may fail, then checks whether the model serves every group equally.',
-    problem: 'An early warning is only fair if it finds struggling students equally well wherever they study.',
     features: [
       'Uses only what is known before any grades exist',
       'Found 16 of the 25 failing students in the test set',
@@ -223,8 +225,8 @@ export const projects: Record<ProjectId, Project> = {
   gallery: {
     id: 'gallery',
     name: 'Colour Gallery',
+    tag: 'Search photos by colour',
     summary: 'A photo gallery you can search by colour.',
-    problem: 'People often remember the colours of a photo better than its date or file name.',
     features: [
       'Finds up to six main colours in every photo',
       'Orders photos by how close they are to a chosen colour',
@@ -236,8 +238,8 @@ export const projects: Record<ProjectId, Project> = {
   text: {
     id: 'text',
     name: 'Text Manipulator',
+    tag: 'Quick text tools and a password maker',
     summary: 'Small text tools in one place, with a password generator.',
-    problem: 'Changing case or clearing stray spaces by hand is slow, even for a short piece of text.',
     features: [
       'Changes case and removes extra spaces',
       'Counts words and characters as you type',
@@ -249,8 +251,8 @@ export const projects: Record<ProjectId, Project> = {
   expenses: {
     id: 'expenses',
     name: 'Expense App',
+    tag: 'A monthly budget in your pocket',
     summary: 'A mobile app for a monthly budget, spending by category and yearly savings.',
-    problem: 'It is easy to lose track of where a month’s money went, and what was left at the end of it.',
     features: [
       'Adds expenses by category and charts the breakdown',
       'Compares spending with what remains of the budget',
@@ -262,8 +264,8 @@ export const projects: Record<ProjectId, Project> = {
   library: {
     id: 'library',
     name: 'Library Management',
+    tag: 'Books and members, for a database course',
     summary: 'Desktop software for a library’s books and members, built for my sixth-semester database course.',
-    problem: 'A library needs to know which books it holds, how many copies there are and who has them.',
     features: ['Adds, updates and deletes books', 'Keeps count of copies', 'Assigns books to members'],
     tools: 'Python, Tkinter, SQL Server',
     url: repository('DBMS-Project'),
@@ -271,8 +273,8 @@ export const projects: Record<ProjectId, Project> = {
   fruits: {
     id: 'fruits',
     name: 'Fruits in the Basket',
+    tag: 'Catch the falling fruit',
     summary: 'A small game in which you catch falling fruit, made for my fifth-semester computer graphics course.',
-    problem: 'An exercise in the basics of real-time graphics: movement, collisions and keeping score.',
     features: ['Moves a basket to catch falling fruit', 'Detects collisions and keeps score'],
     tools: 'Python, Pygame',
     url: repository('Fruits_in_the_Basket'),
@@ -280,31 +282,15 @@ export const projects: Record<ProjectId, Project> = {
   },
 }
 
-export type Group = { title: string; intro: string; leads: ProjectId[]; cards: ProjectId[]; rows: ProjectId[] }
+export type Group = { title: string; tiles: ProjectId[]; rows: ProjectId[] }
 
 export const groups: Group[] = [
   {
-    title: 'AI and machine learning',
-    intro: 'Models for health and education, tested for where they fail.',
-    leads: ['ovarhythm'],
-    cards: ['tissue', 'medscan', 'chatbot', 'students'],
+    title: 'AI, search and vision',
+    tiles: ['ovarhythm', 'tissue', 'medscan', 'chatbot', 'students', 'pagefinder', 'traffic'],
     rows: [],
   },
-  {
-    title: 'Search and computer vision',
-    intro: 'Methods that show exactly where each answer comes from.',
-    leads: ['pagefinder', 'traffic'],
-    cards: [],
-    rows: [],
-  },
-  {
-    title: 'Web and mobile apps',
-    intro: 'Everyday software for the browser and the phone.',
-    leads: [],
-    cards: [],
-    rows: ['gallery', 'notes', 'text', 'expenses'],
-  },
-  { title: 'University coursework', intro: 'Where the practice started.', leads: [], cards: [], rows: ['library', 'fruits'] },
+  { title: 'Web, mobile and coursework', tiles: [], rows: ['gallery', 'notes', 'text', 'expenses', 'library', 'fruits'] },
 ]
 
 export const timeline = [

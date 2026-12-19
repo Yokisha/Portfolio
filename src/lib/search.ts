@@ -41,10 +41,10 @@ skills.forEach(({ title, items }) =>
 add(research.title, 'Research', '#research', 'paper publication')
 research.points.forEach(({ heading, text }) => add(text, 'Research', '#research', heading))
 research.networks.forEach(({ name, text }) => add(text, 'Research', '#research', name))
-groups.forEach(({ leads, cards, rows }) =>
-  [...leads, ...cards, ...rows].forEach((id) => {
-    const { name, summary, problem, features, tools, note } = projects[id]
-    const texts = [summary, problem, ...features, ...(note ? [note] : [])]
+groups.forEach(({ tiles, rows }) =>
+  [...tiles, ...rows].forEach((id) => {
+    const { name, summary, features, tools, note } = projects[id]
+    const texts = [summary, ...features, ...(note ? [note] : [])]
     texts.forEach((text) => add(text, `Projects, ${name}`, `#card-${id}`, name))
     entries.push({ sentence: `Built with ${tools}`, place: `Projects, ${name}`, href: `#card-${id}`, words: tokens(`built ${tools} ${name}`), list: true })
   }),

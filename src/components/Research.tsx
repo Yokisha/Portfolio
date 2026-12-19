@@ -17,7 +17,7 @@ export function Research() {
           <h2 className="rule">Research</h2>
           <h3 className="title mt-6 max-w-[34ch] text-soft">{research.title}</h3>
         </Reveal>
-        <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 lg:grid-cols-12">
+        <div className="mt-9 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-10 md:mt-12 md:gap-y-12 lg:grid-cols-12">
           <Reveal className="space-y-7 lg:col-span-5">
             {research.points.map(({ heading, text }) => (
               <div key={heading}>

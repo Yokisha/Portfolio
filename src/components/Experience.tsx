@@ -15,7 +15,7 @@ export function Experience() {
           <Reveal className="md:col-span-5">
             <h2 className="rule md:sticky md:top-28">Experience and education</h2>
           </Reveal>
-          <ol ref={list} className="relative space-y-12 pl-8 md:col-span-6 md:col-start-7 md:pl-10">
+          <ol ref={list} className="relative space-y-9 pl-8 md:space-y-12 md:col-span-6 md:col-start-7 md:pl-10">
             <li aria-hidden className="absolute inset-y-2 left-0 w-px bg-ink/15">
               <motion.span style={{ scaleY: scrollYProgress }} className="block size-full origin-top bg-fluid" />
             </li>
@@ -30,7 +30,7 @@ export function Experience() {
             ))}
           </ol>
         </div>
-        <Reveal className="mt-24 md:mt-32">
+        <Reveal className="mt-14 md:mt-32">
           <h2 id="skills" className="rule">Skills</h2>
         </Reveal>
         <div className="mt-10 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">

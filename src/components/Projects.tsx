@@ -1,84 +1,69 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { Shuffle } from 'lucide-react'
-import { motion } from 'motion/react'
+import { Plus, Shuffle } from 'lucide-react'
 import { lazy, useEffect, useRef, useState } from 'react'
 import { groups, projects, type ProjectId } from '../data/content'
 import { goTo } from '../lib/goTo'
 import { closeProject, openProject, useLinkedProject } from '../lib/projectLink'
-import { ExternalLink } from './ExternalLink'
 import { Picture } from './Picture'
-import { Facts, ProjectDetails } from './ProjectDetails'
+import { ProjectDetails } from './ProjectDetails'
 import { Reveal } from './Reveal'
+import { Swipe } from './Swipe'
 import { WhenNear } from './WhenNear'
 
 const TrafficToy = lazy(() => import('./TrafficToy').then((module) => ({ default: module.TrafficToy })))
 
-function Actions({ id }: { id: ProjectId }) {
+const BOX = 'h-52 md:aspect-[16/10] md:h-auto'
+
+function Caption({ name, tag, onClick }: { name: string; tag: string; onClick: () => void }) {
   return (
-    <div className="mt-2 flex flex-wrap gap-x-6">
-      <button type="button" onClick={() => openProject(id)} className="link min-h-11 font-medium" aria-label={`Details of ${projects[id].name}`}>
-        Details
-      </button>
-      <ExternalLink href={projects[id].url}>GitHub</ExternalLink>
-      {id === 'chatbot' && (
-        <a href="#chat" className="link inline-flex min-h-11 items-center font-medium">
-          Chat with it
-        </a>
-      )}
+    <div className="mt-4 flex items-start justify-between gap-4">
+      <div>
+        <h4 className="title text-[1.35rem]">
+          <button type="button" onClick={onClick} aria-haspopup="dialog" className="text-left after:absolute after:inset-0 after:rounded-xl">
+            {name}
+          </button>
+        </h4>
+        <p className="mt-1 text-[15px] leading-snug text-soft">{tag}</p>
+      </div>
+      <span aria-hidden className="pointer-events-none grid size-10 shrink-0 place-items-center rounded-full border border-fluid text-fluid transition duration-300 group-hover:rotate-90 group-hover:bg-button group-hover:text-on-button group-active:scale-90">
+        <Plus size={19} />
+      </span>
     </div>
   )
 }
 
-function Lead({ id, flip }: { id: ProjectId; flip: boolean }) {
-  const project = projects[id]
-  return (
-    <div id={`card-${id}`} className="project grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-12">
-      <Reveal from={flip ? 'right' : 'left'} className={`group lg:col-span-7 ${flip ? 'lg:order-last' : ''}`}>
-        <Picture id={id} className={id === 'ovarhythm' ? 'aspect-[4/3]' : 'aspect-[16/10]'} />
-        {id === 'traffic' && (
-          <WhenNear className="mt-5 min-h-60">
-            <TrafficToy compact />
-          </WhenNear>
-        )}
-      </Reveal>
-      <Reveal from={flip ? 'left' : 'right'} delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:pr-6' : 'lg:pl-6'}`}>
-        <h4 className="title">{project.name}</h4>
-        <p className="mt-3 mb-6 text-lg">{project.summary}</p>
-        <Facts project={project} />
-        <Actions id={id} />
-      </Reveal>
-    </div>
-  )
-}
-
-function Card({ id, delay }: { id: ProjectId; delay: number }) {
-  const project = projects[id]
+function Tile({ id, delay }: { id: ProjectId; delay: number }) {
+  const { name, tag } = projects[id]
   return (
     <Reveal as="li" delay={delay}>
-      <div id={`card-${id}`} className="project flex flex-col">
-        <button type="button" tabIndex={-1} aria-hidden onClick={() => openProject(id)} className="group block w-full text-left">
-          <Picture id={id} className="aspect-[16/10]" />
-        </button>
-        <h4 className="title mt-5 text-[1.4rem]">{project.name}</h4>
-        <p className="mt-2">{project.summary}</p>
-        <p className="mt-2 text-[15px] text-soft">{project.tools}</p>
-        <Actions id={id} />
+      <div id={`card-${id}`} className="project group relative">
+        {id === 'traffic' ? (
+          <WhenNear className={BOX}>
+            <TrafficToy />
+          </WhenNear>
+        ) : (
+          <Picture id={id} className={BOX} />
+        )}
+        <Caption name={name} tag={tag} onClick={() => openProject(id)} />
       </div>
     </Reveal>
   )
 }
 
 function Row({ id }: { id: ProjectId }) {
-  const project = projects[id]
+  const { name, tag } = projects[id]
   return (
-    <Reveal as="li" className="border-t border-ink/20 py-7">
-      <div id={`card-${id}`} className="project grid grid-cols-[minmax(0,1fr)] gap-x-8 md:grid-cols-12">
-        <h4 className="title text-[1.4rem] md:col-span-4">{project.name}</h4>
-        <div className="mt-2 md:col-span-8 md:mt-0">
-          <p className="max-w-[60ch]">{project.summary}</p>
-          <p className="mt-2 text-[15px] text-soft">{project.tools}</p>
-          <Actions id={id} />
+    <Reveal as="li">
+      <div id={`card-${id}`} className="project group relative flex min-h-18 items-center justify-between gap-4 border-b border-ink/20 py-3">
+        <div>
+          <h4 className="title text-[1.25rem]">
+            <button type="button" onClick={() => openProject(id)} aria-haspopup="dialog" className="text-left after:absolute after:inset-0">
+              {name}
+            </button>
+          </h4>
+          <p className="text-[15px] leading-snug text-soft">{tag}</p>
         </div>
+        <Plus aria-hidden size={19} className="pointer-events-none shrink-0 text-fluid transition-transform duration-300 group-hover:rotate-90" />
       </div>
     </Reveal>
   )
@@ -100,18 +85,14 @@ function pulse(id: ProjectId) {
 
 function Surprise() {
   return (
-    <motion.button
-      type="button"
-      whileHover="hover"
-      whileTap={{ scale: 0.95 }}
-      onClick={() => surprise()}
-      className="button-outline gap-2.5"
-    >
-      <motion.span variants={{ hover: { rotate: 180 } }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}>
-        <Shuffle aria-hidden size={18} />
-      </motion.span>
-      Surprise me
-    </motion.button>
+    <Reveal as="li" delay={0.08}>
+      <div className="group relative">
+        <div className={`grid place-items-center rounded-xl bg-button text-on-button ${BOX}`}>
+          <Shuffle aria-hidden size={52} strokeWidth={1.5} className="transition-transform duration-500 group-hover:rotate-180" />
+        </div>
+        <Caption name="Surprise me" tag="Open any one of my projects" onClick={() => surprise()} />
+      </div>
+    </Reveal>
   )
 }
 
@@ -160,30 +141,24 @@ export function Projects() {
   return (
     <section id="projects" className="flow section [--from:var(--lavender)] [--to:var(--page)]">
       <div className="shell">
-        <Reveal className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
+        <Reveal>
           <h2 className="rule">Projects</h2>
-          <Surprise />
         </Reveal>
-        {groups.map(({ title, intro, leads, cards, rows }) => (
-          <div key={title} className="mt-14 first-of-type:mt-10 md:mt-28">
-            <Reveal className="mb-8 md:mb-10">
-              <h3 className="title text-[clamp(1.7rem,3vw,2.25rem)]">{title}</h3>
-              <p className="mt-2 text-soft">{intro}</p>
+        {groups.map(({ title, tiles, rows }) => (
+          <div key={title} className="mt-10 md:mt-16">
+            <Reveal className="mb-4 md:mb-8">
+              <h3 className="title text-[clamp(1.5rem,3vw,2.1rem)]">{title}</h3>
             </Reveal>
-            <div className="space-y-16 md:space-y-24">
-              {leads.map((id) => (
-                <Lead key={id} id={id} flip={id === 'pagefinder'} />
-              ))}
-            </div>
-            {cards.length > 0 && (
-              <ul className="mt-16 grid grid-cols-[minmax(0,1fr)] gap-x-8 gap-y-12 md:grid-cols-2">
-                {cards.map((id, position) => (
-                  <Card key={id} id={id} delay={(position % 2) * 0.1} />
-                ))}
-              </ul>
+            {tiles.length > 0 && (
+              <Swipe as="ul" label={title} className="md:grid md:grid-cols-2 md:gap-x-7 md:gap-y-11">
+                {[
+                  ...tiles.map((id, position) => <Tile key={id} id={id} delay={(position % 2) * 0.08} />),
+                  <Surprise key="surprise" />,
+                ]}
+              </Swipe>
             )}
             {rows.length > 0 && (
-              <ul>
+              <ul className="grid gap-x-12 md:grid-cols-2">
                 {rows.map((id) => (
                   <Row key={id} id={id} />
                 ))}

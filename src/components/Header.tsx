@@ -1,12 +1,13 @@
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { FileDown, Moon, Sun } from 'lucide-react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { links } from '../data/content'
 import { sections } from '../data/sections'
+import { useBlend } from '../hooks/useBlend'
 import { toggleTheme, useTheme } from '../hooks/useTheme'
-import { openPalette } from '../lib/signals'
+import { TabBar } from './TabBar'
 
-const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'
+const menu = sections.filter(({ id }) => id !== 'chat')
 
 function useActiveSection(ready: boolean) {
   const [active, setActive] = useState('')
@@ -38,7 +39,7 @@ function ThemeButton() {
       aria-label={label}
       title={label}
       onClick={(event) => toggleTheme(event.currentTarget)}
-      className="grid size-11 place-items-center rounded-full border border-soft transition-colors hover:border-fluid hover:text-fluid"
+      className="grid size-11 place-items-center rounded-full border border-fluid/20 transition-colors hover:border-fluid hover:text-fluid"
     >
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
@@ -57,109 +58,62 @@ function ThemeButton() {
 
 export function Header({ ready }: { ready: boolean }) {
   const active = useActiveSection(ready)
-  const header = useRef<HTMLElement>(null)
-  const menuButton = useRef<HTMLButtonElement>(null)
-  const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const { scrollY, scrollYProgress } = useScroll()
-  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 8))
-
-  useEffect(() => {
-    if (!open) return
-    const start = window.scrollY
-    const close = () => setOpen(false)
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      close()
-      menuButton.current?.focus()
-    }
-    const onPointer = (event: PointerEvent) => !header.current?.contains(event.target as Node) && close()
-    const onScroll = () => Math.abs(window.scrollY - start) > 12 && close()
-    document.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onPointer)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', close)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.removeEventListener('pointerdown', onPointer)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', close)
-    }
-  }, [open])
+  const last = useRef(0)
+  const bar = useRef<HTMLElement>(null)
+  useBlend(bar, 'top')
+  const [away, setAway] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    if (Math.abs(y - last.current) < 8) return
+    setAway(y > 160 && y > last.current)
+    last.current = y
+  })
 
   return (
-    <header ref={header} className={`sticky top-0 z-40 border-b transition-colors duration-300 ${scrolled || open ? 'border-line bg-page' : 'border-transparent bg-dawn'}`}>
-      <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
-        <a href="#top" className="title text-[1.35rem] whitespace-nowrap">
+    <>
+    <header
+      ref={bar}
+      className={`sticky top-0 z-40 bg-dawn transition-transform duration-300 max-md:has-[:focus-visible]:translate-y-0 ${away ? 'max-md:-translate-y-full' : ''}`}
+    >
+      <div className="shell flex h-15 items-center justify-between gap-3 md:h-[4.5rem] lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <a href="#top" className="title inline-flex min-h-11 items-center justify-self-start text-[1.35rem] whitespace-nowrap max-[359px]:text-[1.15rem]">
           Yokisha Poudel
         </a>
-        <div className="flex items-center gap-2 md:gap-4 lg:gap-8">
-          <nav aria-label="Main" className="hidden gap-3.5 md:flex lg:gap-7">
-            {sections.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                aria-current={active === id ? 'true' : undefined}
-                className={`relative py-2 text-[15px] transition-colors hover:text-ink ${active === id ? 'text-ink' : 'text-soft'}`}
-              >
-                {label}
-                {active === id && <motion.span layoutId="section" className="absolute inset-x-0 bottom-0.5 h-0.5 bg-fluid" />}
-              </a>
-            ))}
-            <a href={links.resume} target="_blank" rel="noreferrer" className="py-2 text-[15px] text-soft transition-colors hover:text-ink">
-              Résumé
-            </a>
-          </nav>
-          {ready && (
-            <button
-              type="button"
-              aria-label="Open the command palette"
-              title="Open the command palette"
-              onClick={openPalette}
-              className="hidden min-h-8 items-center rounded-md border border-soft px-2 text-[13px] font-medium text-soft transition-colors hover:border-fluid hover:text-fluid lg:inline-flex"
+        <nav aria-label="Main" className="hidden rounded-full border border-fluid/20 p-1 md:flex lg:gap-1">
+          {menu.map(({ id, label }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'true' : undefined}
+              className={`relative flex min-h-9 items-center rounded-full px-1.5 text-[14px] font-medium transition-colors lg:px-4 lg:text-[15px] ${active === id ? 'text-on-button' : 'text-soft hover:text-ink'}`}
             >
-              {shortcut}
-            </button>
-          )}
-          <ThemeButton />
-          <button
-            ref={menuButton}
-            type="button"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            aria-controls="menu"
-            onClick={() => setOpen(!open)}
-            className="grid size-11 place-items-center md:hidden"
+              {active === id && (
+                <motion.span layoutId="section" transition={{ type: 'spring', stiffness: 420, damping: 34 }} className="absolute inset-0 rounded-full bg-button" />
+              )}
+              <span className="relative">{label}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2 lg:justify-self-end">
+          <a
+            href={links.resume}
+            download
+            aria-label="Download my résumé"
+            className="group relative grid size-11 place-items-center rounded-full border border-fluid/20 transition hover:border-fluid hover:text-fluid active:scale-95"
           >
-            {open ? <X aria-hidden size={23} /> : <Menu aria-hidden size={23} />}
-          </button>
+            <FileDown aria-hidden size={19} />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute top-full right-0 mt-2 hidden translate-y-1 rounded-full bg-button px-3.5 py-1.5 text-sm font-medium whitespace-nowrap text-on-button opacity-0 transition duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 md:block"
+            >
+              Download my résumé
+            </span>
+          </a>
+          <ThemeButton />
         </div>
       </div>
-      <motion.span aria-hidden style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 top-full h-0.5 origin-left bg-fluid" />
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="menu"
-            aria-label="Mobile"
-            initial={{ height: 0 }}
-            animate={{ height: 'auto' }}
-            exit={{ height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="absolute inset-x-0 top-full overflow-hidden border-b border-line bg-page md:hidden"
-          >
-            <div className="shell pb-5">
-              {sections.map(({ id, label }) => (
-                <a key={id} href={`#${id}`} onClick={() => setOpen(false)} className="block py-3 text-xl">
-                  {label}
-                </a>
-              ))}
-              <a href={links.resume} target="_blank" rel="noreferrer" onClick={() => setOpen(false)} className="block py-3 text-xl">
-                Résumé
-              </a>
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
     </header>
+    <TabBar active={active} />
+    </>
   )
 }

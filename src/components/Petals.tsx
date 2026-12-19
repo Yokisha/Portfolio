@@ -2,7 +2,7 @@ import { useReducedMotion } from 'motion/react'
 import { useEffect, useRef } from 'react'
 import { useTheme } from '../hooks/useTheme'
 
-type Petal = { x: number; y: number; dx: number; dy: number; fall: number; angle: number; spin: number; roll: number; turn: number; size: number; kind: number; age: number; front: boolean }
+type Petal = { x: number; y: number; dx: number; dy: number; fall: number; angle: number; spin: number; roll: number; turn: number; size: number; kind: number; age: number }
 
 const SPRITE = 96
 const between = (low: number, high: number) => low + Math.random() * (high - low)
@@ -50,24 +50,20 @@ function makeSprite(tip: string, base: string, lean: number, under: boolean) {
 
 export default function Petals() {
   const canvas = useRef<HTMLCanvasElement>(null)
-  const above = useRef<HTMLCanvasElement>(null)
   const petals = useRef<Petal[]>([])
   const still = useReducedMotion()
   const theme = useTheme()
 
   useEffect(() => {
     const surface = canvas.current
-    const cover = above.current
-    if (!surface || !cover || still) return
-    const back = surface.getContext('2d')!
-    const front = cover.getContext('2d')!
+    if (!surface || still) return
+    const brush = surface.getContext('2d')!
     const styles = getComputedStyle(document.documentElement)
     const colour = (name: string) => styles.getPropertyValue(name).trim()
     const sprites = [1, 2, 3].map((n) =>
       [false, true].map((under) => makeSprite(colour(`--petal-${n}`), colour(`--petal-${n}-base`), (n - 2) * 4, under)),
     )
     let [width, height, frame, before, scrolled] = [0, 0, 0, 0, window.scrollY]
-    let covered = false
     let rest = 0
     let last: { x: number; y: number; time: number } | null = null
 
@@ -76,16 +72,14 @@ export default function Petals() {
       const wide = width
       width = surface!.clientWidth
       height = surface!.clientHeight
-      for (const context of [back, front]) {
-        context.canvas.width = width * ratio
-        context.canvas.height = height * ratio
-        context.setTransform(ratio, 0, 0, ratio, 0, 0)
-      }
+      surface!.width = width * ratio
+      surface!.height = height * ratio
+      brush.setTransform(ratio, 0, 0, ratio, 0, 0)
       if (wide) petals.current.forEach((petal) => (petal.x *= width / wide))
       wake()
     }
 
-    function add(x: number, y: number, dx: number, dy: number, front = false) {
+    function add(x: number, y: number, dx: number, dy: number) {
       petals.current.push({
         x,
         y,
@@ -99,7 +93,6 @@ export default function Petals() {
         size: between(12, width < 700 ? 27 : 36),
         kind: Math.floor(Math.random() * 3),
         age: 0,
-        front,
       })
     }
 
@@ -118,9 +111,7 @@ export default function Petals() {
         rest = between(0.2, 0.7)
         add(Math.random() * width, -36, 0, 40)
       }
-      back.clearRect(0, 0, width, height)
-      if (covered) front.clearRect(0, 0, width, height)
-      covered = false
+      brush.clearRect(0, 0, width, height)
       petals.current = petals.current.filter((petal) => petal.y < height + 40)
       for (const petal of petals.current) {
         petal.age += step
@@ -135,15 +126,13 @@ export default function Petals() {
         if (petal.x < -30) petal.x = width + 28
         if (petal.x > width + 30) petal.x = -28
         const face = Math.cos(petal.roll)
-        const context = petal.front ? front : back
-        covered ||= petal.front
-        context.save()
-        context.globalAlpha = petal.front ? 1 : Math.min(1, petal.age)
-        context.translate(petal.x, petal.y)
-        context.rotate(petal.angle)
-        context.scale(0.25 + 0.75 * Math.abs(face), 1)
-        context.drawImage(sprites[petal.kind][face < 0 ? 1 : 0], -petal.size / 2, -petal.size / 2, petal.size, petal.size)
-        context.restore()
+        brush.save()
+        brush.globalAlpha = Math.min(1, petal.age)
+        brush.translate(petal.x, petal.y)
+        brush.rotate(petal.angle)
+        brush.scale(0.25 + 0.75 * Math.abs(face), 1)
+        brush.drawImage(sprites[petal.kind][face < 0 ? 1 : 0], -petal.size / 2, -petal.size / 2, petal.size, petal.size)
+        brush.restore()
       }
       frame = requestAnimationFrame(draw)
     }
@@ -174,12 +163,9 @@ export default function Petals() {
     const swipe = (event: TouchEvent) => follow(event.touches[0].clientX, event.touches[0].clientY, event.timeStamp)
 
     function tap(event: PointerEvent) {
-      if (surface!.closest('main')?.contains(event.target as Node) !== true) return
+      const target = event.target as Element
+      if (event.pointerType === 'touch' || !target.closest('main') || target.closest('a, button, input, textarea, label')) return
       push(event.clientX, event.clientY, 0, -180, 200)
-      if (event.pointerType !== 'touch') return
-      while (petals.current.length > 40) petals.current.shift()
-      for (let i = 0; i < 6; i++) add(event.clientX, event.clientY, between(-150, 150), between(-190, -70), true)
-      wake()
     }
 
     function scroll() {
@@ -211,10 +197,5 @@ export default function Petals() {
   }, [still, theme])
 
   if (still) return null
-  return (
-    <>
-      <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 -z-1 size-full" />
-      <canvas ref={above} aria-hidden className="pointer-events-none fixed inset-0 z-10 size-full" />
-    </>
-  )
+  return <canvas ref={canvas} aria-hidden className="pointer-events-none fixed inset-0 -z-1 size-full" />
 }

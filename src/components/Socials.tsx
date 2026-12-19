@@ -33,12 +33,32 @@ const socials = [
       </Brand>
     ),
   },
+  {
+    label: 'Instagram',
+    href: links.instagram,
+    icon: (
+      <Brand>
+        <rect x={2} y={2} width={20} height={20} rx={5} />
+        <circle cx={12} cy={12} r={4} />
+        <path d="M17.5 6.5h.01" />
+      </Brand>
+    ),
+  },
+  {
+    label: 'Facebook',
+    href: links.facebook,
+    icon: (
+      <Brand>
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+      </Brand>
+    ),
+  },
   { label: 'Google Scholar', href: links.scholar, icon: <GraduationCap aria-hidden size={20} /> },
 ]
 
 export function Socials() {
   return (
-    <ul className="mt-7 flex gap-3">
+    <ul className="mt-6 flex gap-2 sm:gap-3">
       {socials.map(({ label, href, icon }) => (
         <li key={label} className="group relative">
           <motion.a
@@ -46,19 +66,16 @@ export function Socials() {
             target="_blank"
             rel="noreferrer"
             aria-label={label}
-            whileHover="hover"
+            whileHover={{ y: -4 }}
             whileTap={{ scale: 0.92 }}
-            variants={{ hover: { y: -4 } }}
-            transition={{ type: 'spring', stiffness: 420, damping: 14 }}
-            className="grid size-12 place-items-center rounded-full border border-fluid bg-page text-fluid transition-colors duration-200 hover:border-button hover:bg-button hover:text-on-button"
+            transition={{ type: 'spring', stiffness: 420, damping: 16 }}
+            className="grid size-12 place-items-center rounded-full border border-fluid bg-page text-fluid transition-colors duration-200 hover:bg-button hover:text-on-button"
           >
-            <motion.span variants={{ hover: { rotate: [0, -16, 12, 0] } }} transition={{ duration: 0.45 }}>
-              {icon}
-            </motion.span>
+            {icon}
           </motion.a>
           <span
             aria-hidden
-            className="pointer-events-none absolute top-full left-1/2 mt-2 -translate-x-1/2 text-sm whitespace-nowrap opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"
+            className="pointer-events-none absolute top-full left-1/2 mt-1.5 hidden -translate-x-1/2 text-sm whitespace-nowrap opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100 md:block"
           >
             {label}
           </span>
